@@ -162,18 +162,38 @@ page = st.sidebar.radio(
 
 if page == "Dashboard":
 
-    st.header("Student Performance Overview")
+    # Dashboard heading
+    st.markdown("""
+        <div style="margin-bottom: 25px;">
+            <p style="color: #2563EB; font-weight: 700; letter-spacing: 2px;">
+                STUDENT PERFORMANCE AI
+            </p>
+            <h1 style="margin-bottom: 5px;">Student Performance Overview</h1>
+            <p style="color: #64748B; font-size: 16px;">
+                Explore academic patterns, student data and machine learning insights.
+            </p>
+        </div>
+    """, unsafe_allow_html=True)
 
+    # Key project metrics
     c1, c2, c3 = st.columns(3)
 
-    c1.metric("Dataset", "395 Students")
-    c2.metric("Features", "30")
-    c3.metric("Target", "Final Grade G3")
+    c1.metric("📚 Total Students", "395")
+    c2.metric("📊 Total Features", "30")
+    c3.metric("🎯 Prediction Target", "Final Grade (G3)")
+
+    st.markdown("---")
+
+    # Introduction
+    st.markdown("### Welcome to your Student Performance Dashboard")
 
     st.write(
-        "Explore student performance patterns and "
-        "machine learning predictions."
+        "This platform uses data analytics and machine learning "
+        "to explore student performance patterns and estimate final grades."
     )
+
+    # Grade distribution chart
+    st.markdown("### 📈 Student Grade Distribution")
 
     image_path = os.path.join(
         BASE_DIR,
@@ -183,8 +203,9 @@ if page == "Dashboard":
 
     if os.path.exists(image_path):
         st.image(image_path, use_container_width=True)
-
-elif page == "Performance Analytics":
+    else:
+        st.warning("Grade distribution chart not found.")
+    elif page == "Performance Analytics":
 
     st.header("Performance Analytics")
 
