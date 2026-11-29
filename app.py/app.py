@@ -205,8 +205,8 @@ if page == "Dashboard":
         st.image(image_path, use_container_width=True)
     else:
         st.warning("Grade distribution chart not found.")
-        
-    elif page == "Performance Analytics":
+    
+elif page == "Performance Analytics":
 
     st.header("Performance Analytics")
 
