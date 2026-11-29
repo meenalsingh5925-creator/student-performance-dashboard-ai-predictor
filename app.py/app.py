@@ -544,46 +544,22 @@ if page == "Dashboard":
 elif page == "Performance Analytics":
 
     # ==============================
-    # PAGE HEADER
+    # PREMIUM ANALYTICS HEADER
     # ==============================
 
     st.markdown("""
-    <div style="
-        background: linear-gradient(120deg, #0B1730, #173B70, #2563EB);
-        padding: 35px 38px;
-        border-radius: 20px;
-        margin-bottom: 28px;
-    ">
-        <p style="
-            color: #BFDBFE;
-            font-size: 12px;
-            font-weight: 700;
-            letter-spacing: 2px;
-            margin-bottom: 12px;
-        ">
-            DATA EXPLORATION & INSIGHTS
-        </p>
-
-        <h1 style="
-            color: #FFFFFF !important;
-            -webkit-text-fill-color: #FFFFFF !important;
-            font-size: 34px !important;
-            font-weight: 800 !important;
-            margin: 0 0 12px 0 !important;
-        ">
-            Performance Analytics
-        </h1>
-
-        <p style="
-            color: #E2ECFF !important;
-            font-size: 14px;
-            margin: 0;
-        ">
-            Discover academic patterns, explore grade distributions
-            and understand the factors influencing student performance.
-        </p>
-    </div>
-    """, unsafe_allow_html=True)
+<div style="background:linear-gradient(120deg,#0B1730,#173B70,#2563EB);padding:38px 40px;border-radius:22px;margin-bottom:30px;">
+<p style="color:#BFDBFE;font-size:12px;font-weight:700;letter-spacing:2.5px;margin-bottom:14px;">
+DATA EXPLORATION & INSIGHTS
+</p>
+<h1 style="color:#FFFFFF !important;-webkit-text-fill-color:#FFFFFF !important;font-size:36px !important;font-weight:800 !important;margin:0 0 14px 0 !important;line-height:1.3 !important;">
+Performance Analytics
+</h1>
+<p style="color:#E2ECFF;font-size:15px;margin:0;line-height:1.7;">
+Discover academic patterns, explore grade distributions and understand the factors influencing student performance.
+</p>
+</div>
+""", unsafe_allow_html=True)
 
     # ==============================
     # CHART FILE PATHS
@@ -599,11 +575,8 @@ elif page == "Performance Analytics":
     # ANALYTICS INTRODUCTION
     # ==============================
 
-    st.subheader("Academic Performance Overview")
-
-    st.caption(
-        "Explore five visual analyses of the UCI Mathematics student dataset."
-    )
+    st.markdown("## Academic Performance Overview")
+    st.caption("Explore five visual analyses of the UCI Mathematics student dataset.")
 
     st.write("")
 
@@ -615,7 +588,7 @@ elif page == "Performance Analytics":
 
     with col1:
         with st.container(border=True):
-            st.markdown("#### Grade Distribution")
+            st.markdown("### Grade Distribution")
             st.caption("Distribution of final student mathematics grades.")
 
             if os.path.exists(chart1):
@@ -625,7 +598,7 @@ elif page == "Performance Analytics":
 
     with col2:
         with st.container(border=True):
-            st.markdown("#### Study Time vs Grades")
+            st.markdown("### Study Time vs Grades")
             st.caption("Relationship between study time and academic performance.")
 
             if os.path.exists(chart2):
@@ -643,7 +616,7 @@ elif page == "Performance Analytics":
 
     with col3:
         with st.container(border=True):
-            st.markdown("#### Absences vs Grades")
+            st.markdown("### Absences vs Grades")
             st.caption("Explore attendance patterns and student grades.")
 
             if os.path.exists(chart3):
@@ -653,7 +626,7 @@ elif page == "Performance Analytics":
 
     with col4:
         with st.container(border=True):
-            st.markdown("#### Gender vs Grades")
+            st.markdown("### Gender vs Grades")
             st.caption("Compare grade distributions across gender groups.")
 
             if os.path.exists(chart4):
@@ -666,15 +639,11 @@ elif page == "Performance Analytics":
     # ==============================
 
     st.write("")
-    st.subheader("Correlation Analysis")
-
-    st.caption(
-        "Understand the relationships between numerical variables."
-    )
+    st.markdown("## Correlation Analysis")
+    st.caption("Understand relationships between numerical student variables.")
 
     with st.container(border=True):
-
-        st.markdown("#### Student Feature Correlation Heatmap")
+        st.markdown("### Student Feature Correlation Heatmap")
 
         if os.path.exists(chart5):
             st.image(chart5, use_container_width=True)
@@ -686,16 +655,10 @@ elif page == "Performance Analytics":
     # ==============================
 
     st.markdown("""
-    <div style="
-        text-align: center;
-        padding: 25px 0 5px 0;
-        color: #94A3B8;
-        font-size: 11px;
-        letter-spacing: 1px;
-    ">
-        SPD · STUDENT PERFORMANCE INTELLIGENCE
-    </div>
-    """, unsafe_allow_html=True)
+<div style="text-align:center;padding:25px 0 5px 0;color:#94A3B8;font-size:11px;letter-spacing:1px;">
+SPD · STUDENT PERFORMANCE INTELLIGENCE
+</div>
+""", unsafe_allow_html=True)
 
 elif page == "AI Grade Predictor":
 
