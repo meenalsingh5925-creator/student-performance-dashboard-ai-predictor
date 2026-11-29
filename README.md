@@ -16,6 +16,28 @@ Using the UCI Student Performance Mathematics dataset, the application provides 
 
 It brings together data analysis, visualization and predictive modelling in one Streamlit application.
 
+## 🖥️ Application Preview
+
+Explore the different sections of the Student Performance Dashboard.
+
+### 1. Dashboard
+![SPD Dashboard](screenshots/dashboard.png)
+
+### 2. Performance Analytics
+![Performance Analytics](screenshots/performance-analytics.png)
+
+### 3. AI Grade Predictor
+![AI Grade Predictor](screenshots/ai-grade-predictor.png)
+
+### 4. Model Comparison
+![Model Comparison](screenshots/model-comparison.png)
+
+### 5. Feature Insights
+![Feature Insights](screenshots/feature-insights.png)
+
+### 6. About Project
+![About Project](screenshots/about.png)
+
 ## ✨ Key Features
 
 - **Student Performance Dashboard:** Displays an overview of the dataset and key academic indicators.
