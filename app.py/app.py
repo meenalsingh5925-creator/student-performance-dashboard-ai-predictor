@@ -880,92 +880,150 @@ machine learning model and individual student information.
 
 elif page == "Model Comparison":
 
-        # Page heading
-        st.markdown("""
-            <p style="color:#2563EB; font-weight:700; letter-spacing:2px;">
-                MACHINE LEARNING EVALUATION
-            </p>
-            <h1>Model Performance Dashboard</h1>
-            <p style="color:#64748B;">
-                Evaluate and compare different machine learning algorithms.
-            </p>
-        """, unsafe_allow_html=True)
+    # ==============================
+    # PREMIUM MODEL COMPARISON HEADER
+    # ==============================
 
-        # Load actual model results
-        results_path = os.path.join(
-            BASE_DIR,
-            "outputs",
-            "model_comparison.csv"
-        )
+    st.markdown("""
+<div class="spd-hero">
+<div class="spd-hero-eyebrow">
+MACHINE LEARNING EVALUATION
+</div>
+<div class="spd-hero-title">
+Model Performance Dashboard
+</div>
+<p class="spd-hero-description">
+Evaluate, compare and understand the performance of
+different machine learning algorithms.
+</p>
+</div>
+""", unsafe_allow_html=True)
 
-        results = pd.read_csv(results_path)
+    # ==============================
+    # LOAD MODEL RESULTS
+    # ==============================
 
-        # Identify best model using lowest MAE
-        best_row = results.loc[results["MAE"].idxmin()]
+    results_path = os.path.join(
+        BASE_DIR,
+        "outputs",
+        "model_comparison.csv"
+    )
 
-        st.markdown("---")
-        st.markdown("### Performance Overview")
+    results = pd.read_csv(results_path)
 
-        # Metric cards
-        c1, c2, c3 = st.columns(3)
+    # Identify best model using lowest MAE
+    best_row = results.loc[results["MAE"].idxmin()]
 
-        c1.metric(
+    # ==============================
+    # PERFORMANCE OVERVIEW
+    # ==============================
+
+    st.markdown("## Performance Overview")
+
+    st.caption(
+        "A quick overview of the evaluated machine learning models."
+    )
+
+    c1, c2, c3 = st.columns(3, gap="large")
+
+    with c1:
+        st.metric(
             "Models Evaluated",
             len(results)
         )
 
-        c2.metric(
+    with c2:
+        st.metric(
             "Best Performing Model",
             best_row["Model"]
         )
 
-        c3.metric(
+    with c3:
+        st.metric(
             "Lowest MAE",
             f'{best_row["MAE"]:.4f}'
         )
 
-        st.markdown("---")
+    st.write("")
 
-        # Best model highlight
-        st.markdown("### 🏆 Best Model")
+    # ==============================
+    # BEST MODEL HIGHLIGHT
+    # ==============================
+
+    st.markdown("## 🏆 Best Performing Model")
+
+    with st.container(border=True):
+
+        st.markdown(f"### {best_row['Model']}")
+
+        st.caption(
+            "The model with the lowest Mean Absolute Error."
+        )
+
+        b1, b2 = st.columns(2)
+
+        with b1:
+            st.metric(
+                "Mean Absolute Error",
+                f'{best_row["MAE"]:.4f}'
+            )
+
+        with b2:
+            st.metric(
+                "Root Mean Squared Error",
+                f'{best_row["RMSE"]:.4f}'
+            )
 
         st.success(
-            f'{best_row["Model"]} achieved the lowest '
-            f'MAE of {best_row["MAE"]:.4f} and RMSE of '
+            f'{best_row["Model"]} achieved the lowest MAE '
+            f'of {best_row["MAE"]:.4f} and RMSE of '
             f'{best_row["RMSE"]:.4f}.'
         )
 
-        # Full comparison table
-        st.markdown("### Detailed Model Comparison")
+    st.write("")
 
-        display_results = results.copy()
+    # ==============================
+    # DETAILED MODEL COMPARISON
+    # ==============================
 
-        st.dataframe(
-            display_results.style
-            .format({
-                "MAE": "{:.4f}",
-                "RMSE": "{:.4f}",
-                "R2 Score": "{:.4f}"
-            })
-            .set_properties(
-                **{
-                    "color": "#172B4D",
-                    "background-color": "#FFFFFF"
-                }
-            ),
-            use_container_width=True,
-            hide_index=True
-        )
+    st.markdown("## Detailed Model Comparison")
 
-        st.markdown("---")
+    st.caption(
+        "Compare the evaluation metrics of all tested algorithms."
+    )
 
-        # MAE comparison
-        st.markdown("### Mean Absolute Error")
+    display_results = results.copy()
 
-        st.caption(
-            "Lower MAE means the model's predictions are closer "
-            "to the actual student grades."
-        )
+    st.dataframe(
+        display_results.style
+        .format({
+            "MAE": "{:.4f}",
+            "RMSE": "{:.4f}",
+            "R2 Score": "{:.4f}"
+        })
+        .set_properties(
+            **{
+                "color": "#172B4D",
+                "background-color": "#FFFFFF"
+            }
+        ),
+        use_container_width=True,
+        hide_index=True
+    )
+
+    st.write("")
+
+    # ==============================
+    # MAE COMPARISON
+    # ==============================
+
+    st.markdown("## Mean Absolute Error")
+
+    st.caption(
+        "Lower MAE means predictions are closer to actual student grades."
+    )
+
+    with st.container(border=True):
 
         chart_data = results.set_index("Model")[["MAE"]]
 
@@ -974,98 +1032,174 @@ elif page == "Model Comparison":
             color="#2563EB"
         )
 
-        # RMSE comparison
-        st.markdown("### Root Mean Squared Error")
+    # ==============================
+    # RMSE COMPARISON
+    # ==============================
 
-        st.caption(
-            "Lower RMSE indicates smaller prediction errors, "
-            "with larger errors penalized more heavily."
-        )
+    st.markdown("## Root Mean Squared Error")
+
+    st.caption(
+        "Lower RMSE indicates smaller prediction errors, "
+        "with larger errors penalized more heavily."
+    )
+
+    with st.container(border=True):
 
         st.bar_chart(
             results.set_index("Model")[["RMSE"]],
             color="#60A5FA"
         )
 
-        # R2 comparison
-        st.markdown("### R² Score Comparison")
+    # ==============================
+    # R2 SCORE COMPARISON
+    # ==============================
 
-        st.caption(
-            "Higher R² indicates that the model explains more "
-            "variation in the target grades."
-        )
+    st.markdown("## R² Score Comparison")
+
+    st.caption(
+        "Higher R² indicates that the model explains more "
+        "variation in the target grades."
+    )
+
+    with st.container(border=True):
 
         st.bar_chart(
             results.set_index("Model")[["R2 Score"]],
             color="#2563EB"
         )
 
+    # ==============================
+    # FOOTER
+    # ==============================
+
+    st.markdown("""
+<div style="text-align:center;padding:25px 0 5px 0;color:#94A3B8;font-size:11px;letter-spacing:1px;">
+SPD · MACHINE LEARNING MODEL EVALUATION
+</div>
+""", unsafe_allow_html=True)
+
 elif page == "Feature Insights":
 
-        st.markdown("""
-            <p style="color:#2563EB; font-weight:700; letter-spacing:2px;">
-                MODEL INTERPRETABILITY
-            </p>
-            <h1>Feature Insights</h1>
-            <p style="color:#64748B;">
-                Explore the student features used by the prediction model.
-            </p>
-        """, unsafe_allow_html=True)
+    # ==============================
+    # PREMIUM FEATURE INSIGHTS HEADER
+    # ==============================
 
-        feature_path = os.path.join(
-            BASE_DIR,
-            "outputs",
-            "feature_importance.csv"
+    st.markdown("""
+<div class="spd-hero">
+<div class="spd-hero-eyebrow">
+MODEL INTERPRETABILITY
+</div>
+<div class="spd-hero-title">
+Feature Insights
+</div>
+<p class="spd-hero-description">
+Discover which student characteristics contribute most
+to the predictions made by the machine learning model.
+</p>
+</div>
+""", unsafe_allow_html=True)
+
+    # ==============================
+    # LOAD FEATURE IMPORTANCE DATA
+    # ==============================
+
+    feature_path = os.path.join(
+        BASE_DIR,
+        "outputs",
+        "feature_importance.csv"
+    )
+
+    features = pd.read_csv(feature_path)
+
+    features = features.sort_values(
+        by="Importance",
+        ascending=False
+    ).reset_index(drop=True)
+
+    # Clean technical feature names
+    features["Feature"] = (
+        features["Feature"]
+        .str.replace("numerical__", "", regex=False)
+        .str.replace("categorical__", "", regex=False)
+        .str.replace("_", " ", regex=False)
+        .str.title()
+    )
+
+    top_features = features.head(15).copy()
+
+    # ==============================
+    # FEATURE OVERVIEW
+    # ==============================
+
+    st.markdown("## Feature Importance Overview")
+
+    st.caption(
+        "Explore the features used by the trained prediction model."
+    )
+
+    c1, c2, c3 = st.columns(3, gap="large")
+
+    with c1:
+        st.metric(
+            "Total Features",
+            len(features)
         )
 
-        features = pd.read_csv(feature_path)
-
-        features = features.sort_values(
-            by="Importance",
-            ascending=False
-        ).reset_index(drop=True)
-
-        # Clean technical feature names
-        features["Feature"] = (
-            features["Feature"]
-            .str.replace("numerical__", "", regex=False)
-            .str.replace("categorical__", "", regex=False)
-            .str.replace("_", " ", regex=False)
-            .str.title()
+    with c2:
+        st.metric(
+            "Top Feature",
+            features.iloc[0]["Feature"]
         )
 
-        top_features = features.head(15).copy()
-
-        st.markdown("---")
-        st.markdown("### Feature Importance Overview")
-
-        c1, c2, c3 = st.columns(3)
-
-        c1.metric("Total Features", len(features))
-        c2.metric("Top Feature", features.iloc[0]["Feature"])
-        c3.metric(
+    with c3:
+        st.metric(
             "Top Importance",
             f'{features.iloc[0]["Importance"]:.4f}'
         )
 
-        st.markdown("---")
+    st.write("")
 
-        st.markdown("### 🏆 Most Important Feature")
+    # ==============================
+    # TOP FEATURE HIGHLIGHT
+    # ==============================
+
+    st.markdown("## 🏆 Most Important Feature")
+
+    with st.container(border=True):
+
+        st.markdown(
+            f"### {features.iloc[0]['Feature']}"
+        )
+
+        st.metric(
+            "Feature Importance",
+            f'{features.iloc[0]["Importance"]:.4f}'
+        )
 
         st.success(
             f'{features.iloc[0]["Feature"]} has the highest '
-            f'model importance ({features.iloc[0]["Importance"]:.4f}).'
+            f'model importance score of '
+            f'{features.iloc[0]["Importance"]:.4f}.'
         )
 
-        st.markdown("### Top 15 Feature Importance")
+    st.write("")
 
-        st.caption(
-            "Higher values indicate greater contribution to the "
-            "model's feature importance score."
-        )
+    # ==============================
+    # TOP 15 FEATURE CHART
+    # ==============================
 
-        # Horizontal bar chart
-        chart_data = top_features.set_index("Feature")[["Importance"]]
+    st.markdown("## Top 15 Feature Importance")
+
+    st.caption(
+        "Higher values indicate greater contribution to the "
+        "model's feature importance score."
+    )
+
+    with st.container(border=True):
+
+        chart_data = top_features.set_index(
+            "Feature"
+        )[["Importance"]]
 
         st.bar_chart(
             chart_data,
@@ -1073,8 +1207,19 @@ elif page == "Feature Insights":
             color="#2563EB"
         )
 
-        st.markdown("---")
-        st.markdown("### Detailed Feature Ranking")
+    st.write("")
+
+    # ==============================
+    # DETAILED FEATURE RANKING
+    # ==============================
+
+    st.markdown("## Detailed Feature Ranking")
+
+    st.caption(
+        "Review the importance scores of the 15 highest-ranked features."
+    )
+
+    with st.container(border=True):
 
         st.dataframe(
             top_features.style
@@ -1089,134 +1234,252 @@ elif page == "Feature Insights":
             hide_index=True
         )
 
-        st.caption(
-            "Note: Feature importance describes the model's use of "
-            "features. It does not establish cause and effect."
-        )
-    
+    # ==============================
+    # INTERPRETATION NOTE
+    # ==============================
+
+    st.info(
+        "Feature importance describes the model's use of features. "
+        "It does not establish cause and effect."
+    )
+
+    # ==============================
+    # FOOTER
+    # ==============================
+
+    st.markdown("""
+<div style="text-align:center;padding:25px 0 5px 0;color:#94A3B8;font-size:11px;letter-spacing:1px;">
+SPD · MODEL INTERPRETABILITY
+</div>
+""", unsafe_allow_html=True)
+
 elif page == "About Project":
 
-        st.markdown("""
-            <p style="color:#2563EB; font-weight:700; letter-spacing:2px;">
-                PROJECT OVERVIEW
-            </p>
-            <h1>About SPD</h1>
-            <p style="color:#64748B; font-size:17px;">
-                Student Performance Dashboard & AI Prediction
-            </p>
-        """, unsafe_allow_html=True)
+    # ==============================
+    # PREMIUM ABOUT HEADER
+    # ==============================
 
-        st.markdown("---")
+    st.markdown("""
+<div class="spd-hero">
+<div class="spd-hero-eyebrow">
+PROJECT OVERVIEW
+</div>
+<div class="spd-hero-title">
+About SPD
+</div>
+<p class="spd-hero-description">
+Student Performance Dashboard & AI Prediction
+</p>
+</div>
+""", unsafe_allow_html=True)
 
-        st.markdown("### 🎓 Project Introduction")
+    # ==============================
+    # PROJECT INTRODUCTION
+    # ==============================
 
-        st.write("""
-        SPD is a data analytics and machine learning project designed
-        to explore student academic performance and estimate final grades.
+    st.markdown("## 🎓 Project Introduction")
 
-        It combines interactive data visualization, statistical analysis,
-        feature importance, and machine learning predictions in one
-        Streamlit application.
-        """)
+    with st.container(border=True):
 
-        st.markdown("### 🎯 Project Objectives")
-
-        col1, col2 = st.columns(2)
-
-        with col1:
-            st.info("📊 Analyze student performance patterns")
-            st.info("📈 Visualize academic data and relationships")
-
-        with col2:
-            st.info("🤖 Compare machine learning models")
-            st.info("🎯 Estimate final student grades")
-
-        st.markdown("---")
-
-        st.markdown("### 📁 Dataset Information")
-
-        c1, c2, c3 = st.columns(3)
-
-        c1.metric("Total Students", "395")
-        c2.metric("Total Features", "30")
-        c3.metric("Prediction Target", "G3")
+        st.markdown("### Student Performance Dashboard & AI Prediction")
 
         st.write("""
-        **Dataset:** UCI Student Performance – Mathematics dataset.
+SPD is a data analytics and machine learning project designed
+to explore student academic performance and estimate final grades.
 
-        The dataset contains student demographic, family, social,
-        and academic information.
-        """)
+It combines interactive data visualization, statistical analysis,
+feature importance, and machine learning predictions in one
+Streamlit application.
+""")
 
-        st.markdown("---")
+    st.write("")
 
-        st.markdown("### 🛠️ Technology Stack")
+    # ==============================
+    # PROJECT OBJECTIVES
+    # ==============================
 
-        tech_col1, tech_col2 = st.columns(2)
+    st.markdown("## 🎯 Project Objectives")
 
-        with tech_col1:
-            st.markdown("**Programming & Data Analysis**")
-            st.write("- Python")
-            st.write("- Pandas")
-            st.write("- NumPy")
-            st.write("- Matplotlib")
-            st.write("- Seaborn")
+    col1, col2 = st.columns(2, gap="large")
 
-        with tech_col2:
-            st.markdown("**Machine Learning & Deployment**")
-            st.write("- Scikit-learn")
-            st.write("- Random Forest")
-            st.write("- Streamlit")
-            st.write("- GitHub")
+    with col1:
+        with st.container(border=True):
+            st.markdown("### 📊 Data Analysis")
+            st.write("Analyze student performance patterns.")
+            st.divider()
+            st.write("📈 Visualize academic data and relationships.")
 
-        st.markdown("---")
+    with col2:
+        with st.container(border=True):
+            st.markdown("### 🤖 Machine Learning")
+            st.write("Compare machine learning models.")
+            st.divider()
+            st.write("🎯 Estimate final student grades.")
 
-        st.markdown("### 🤖 Machine Learning Models")
+    st.write("")
+
+    # ==============================
+    # DATASET INFORMATION
+    # ==============================
+
+    st.markdown("## 📁 Dataset Information")
+
+    c1, c2, c3 = st.columns(3, gap="large")
+
+    with c1:
+        st.metric("Total Students", "395")
+
+    with c2:
+        st.metric("Total Features", "30")
+
+    with c3:
+        st.metric("Prediction Target", "G3 / 20")
+
+    with st.container(border=True):
+
+        st.markdown("### UCI Student Performance Dataset")
 
         st.write("""
-        Three regression models were evaluated:
-        - Dummy Regressor
-        - Linear Regression
-        - Random Forest Regressor
-        """)
+The project uses the UCI Student Performance – Mathematics dataset.
+
+It contains student demographic, family, social,
+and academic information for performance analysis.
+""")
+
+    st.write("")
+
+    # ==============================
+    # TECHNOLOGY STACK
+    # ==============================
+
+    st.markdown("## 🛠️ Technology Stack")
+
+    tech_col1, tech_col2 = st.columns(2, gap="large")
+
+    with tech_col1:
+        with st.container(border=True):
+
+            st.markdown("### 💻 Programming & Data Analysis")
+
+            st.write("**Python**")
+            st.caption("Core programming language")
+
+            st.write("**Pandas & NumPy**")
+            st.caption("Data manipulation and numerical analysis")
+
+            st.write("**Matplotlib & Seaborn**")
+            st.caption("Data visualization")
+
+    with tech_col2:
+        with st.container(border=True):
+
+            st.markdown("### 🤖 Machine Learning & Deployment")
+
+            st.write("**Scikit-learn**")
+            st.caption("Machine learning and model evaluation")
+
+            st.write("**Random Forest**")
+            st.caption("Final grade prediction model")
+
+            st.write("**Streamlit & GitHub**")
+            st.caption("Application development and project hosting")
+
+    st.write("")
+
+    # ==============================
+    # MACHINE LEARNING MODELS
+    # ==============================
+
+    st.markdown("## 🤖 Machine Learning Models")
+
+    with st.container(border=True):
+
+        st.write("Three regression models were evaluated:")
+
+        model_col1, model_col2, model_col3 = st.columns(3)
+
+        with model_col1:
+            st.markdown("### 01")
+            st.markdown("**Dummy Regressor**")
+            st.caption("Baseline model")
+
+        with model_col2:
+            st.markdown("### 02")
+            st.markdown("**Linear Regression**")
+            st.caption("Linear prediction model")
+
+        with model_col3:
+            st.markdown("### 03")
+            st.markdown("**Random Forest**")
+            st.caption("Ensemble learning model")
 
         st.success(
             "Random Forest achieved the lowest MAE among the "
             "three evaluated models."
         )
 
-        st.markdown("---")
+    st.write("")
 
-        st.markdown("### 🔄 Project Workflow")
+    # ==============================
+    # PROJECT WORKFLOW
+    # ==============================
 
-        st.write("""
-        1. Dataset collection and exploration
-        2. Data cleaning and preprocessing
-        3. Exploratory data analysis
-        4. Model training and evaluation
-        5. Feature importance analysis
-        6. Interactive grade prediction
-        7. Streamlit deployment
-        """)
+    st.markdown("## 🔄 Project Workflow")
 
-        st.markdown("---")
+    with st.container(border=True):
 
-        st.markdown("### 👩‍💻 Project Developer")
+        workflow = [
+            "Dataset collection and exploration",
+            "Data cleaning and preprocessing",
+            "Exploratory data analysis",
+            "Model training and evaluation",
+            "Feature importance analysis",
+            "Interactive grade prediction",
+            "Streamlit deployment"
+        ]
 
-        st.markdown("""
-        **Meenal Singh**
+        for index, step in enumerate(workflow, start=1):
 
-        BS in Data Science and Applications  
-        Indian Institute of Technology Madras
+            st.markdown(f"**STEP {index:02d}**")
 
-        **Project:** Student Performance Dashboard & AI Prediction
-        """)
+            st.write(step)
 
-        st.markdown("---")
+            if index != len(workflow):
+                st.divider()
+
+    st.write("")
+
+    # ==============================
+    # PROJECT DEVELOPER
+    # ==============================
+
+    st.markdown("## 👩‍💻 Project Developer")
+
+    with st.container(border=True):
+
+        st.markdown("### Meenal Singh")
+
+        st.write("BS in Data Science and Applications")
+        st.write("Indian Institute of Technology Madras")
+
+        st.divider()
 
         st.caption(
-            "SPD is an educational project. Predictions are estimates "
-            "and should not be treated as actual academic results."
+            "PROJECT: STUDENT PERFORMANCE DASHBOARD & AI PREDICTION"
         )
 
+    # ==============================
+    # FOOTER
+    # ==============================
+
+    st.markdown("""
+<div style="text-align:center;padding:30px 0 10px 0;color:#94A3B8;font-size:11px;letter-spacing:1px;">
+SPD · STUDENT PERFORMANCE INTELLIGENCE
+</div>
+""", unsafe_allow_html=True)
+
+    st.info(
+        "SPD is an educational project. Predictions are estimates "
+        "and should not be treated as actual academic results."
+    )
 
