@@ -18,25 +18,23 @@ It brings together data analysis, visualization and predictive modelling in one 
 
 ## 🖥️ Application Preview
 
-Explore the different sections of the Student Performance Dashboard.
-
 ### 1. Dashboard
-![SPD Dashboard](screenshots/dashboard.png)
+![SPD Dashboard](screenshots/Dashboard.png)
 
 ### 2. Performance Analytics
-![Performance Analytics](screenshots/performance-analytics.png)
+![Performance Analytics](screenshots/Performance-Analytics.png)
 
 ### 3. AI Grade Predictor
-![AI Grade Predictor](screenshots/ai-grade-predictor.png)
+![AI Grade Predictor](screenshots/AI-Grade-Predictor.png)
 
 ### 4. Model Comparison
-![Model Comparison](screenshots/model-comparison.png)
+![Model Comparison](screenshots/Model-Comparison.png)
 
 ### 5. Feature Insights
-![Feature Insights](screenshots/feature-insights.png)
+![Feature Insights](screenshots/Feature-Insights.png)
 
 ### 6. About Project
-![About Project](screenshots/about.png)
+![About Project](screenshots/About.png)
 
 ## ✨ Key Features
 
