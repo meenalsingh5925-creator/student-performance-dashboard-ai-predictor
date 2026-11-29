@@ -10,7 +10,7 @@ import matplotlib.pyplot as plt
 # ==============================
 
 st.set_page_config(
-    page_title="SPD | Student Performance AI",
+    page_title="SPD | Student Performance Dashboard & AI Predictor",
     page_icon="🎓",
     layout="wide"
 )
