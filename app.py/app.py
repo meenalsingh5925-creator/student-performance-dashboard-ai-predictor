@@ -164,6 +164,40 @@ hr {
 header[data-testid="stHeader"] {
     background: transparent;
 }
+/* Shared SPD hero banner */
+.spd-hero {
+    background: linear-gradient(115deg, #0B1730 0%, #142F5C 55%, #2563EB 100%);
+    padding: 42px 40px;
+    border-radius: 22px;
+    margin-bottom: 30px;
+    box-shadow: 0 12px 35px rgba(37, 99, 235, 0.16);
+}
+
+.spd-hero-eyebrow {
+    color: #BFDBFE !important;
+    -webkit-text-fill-color: #BFDBFE !important;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    margin-bottom: 14px;
+}
+
+.spd-hero-title {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    font-size: 38px !important;
+    font-weight: 800 !important;
+    line-height: 1.2 !important;
+    margin: 0 0 14px 0 !important;
+}
+
+.spd-hero-description {
+    color: #E2ECFF !important;
+    -webkit-text-fill-color: #E2ECFF !important;
+    font-size: 15px;
+    line-height: 1.8;
+    margin: 0;
+}
 
 </style>
 """, unsafe_allow_html=True)
@@ -548,18 +582,21 @@ elif page == "Performance Analytics":
     # ==============================
     
     st.markdown("""
-<div style="background:linear-gradient(120deg,#101B33,#2563EB);padding:30px;border-radius:16px;margin-bottom:25px;">
-<p style="color:#BFDBFE !important;-webkit-text-fill-color:#BFDBFE !important;font-size:13px;letter-spacing:2px;">
-DATA EXPLORATION & INSIGHTS
-</p>
-<div style="color:white !important;-webkit-text-fill-color:white !important;font-size:34px;font-weight:800;line-height:1.4;margin:10px 0;">
-Performance Analytics
-</div>
-<p style="color:#FFFFFF !important;-webkit-text-fill-color:#FFFFFF !important;font-size:16px;">
-Discover academic patterns, explore grade distributions and understand the factors influencing student performance.
-</p>
-</div>
-""", unsafe_allow_html=True)
+    <div class="spd-hero">
+        <div class="spd-hero-eyebrow">
+            DATA EXPLORATION & INSIGHTS
+        </div>
+
+        <div class="spd-hero-title">
+            Performance Analytics
+        </div>
+
+        <p class="spd-hero-description">
+            Discover academic patterns, explore grade distributions
+            and understand the factors influencing student performance.
+        </p>
+    </div>
+    """, unsafe_allow_html=True)
 
     # ==============================
     # CHART FILE PATHS
