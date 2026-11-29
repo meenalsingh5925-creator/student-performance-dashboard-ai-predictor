@@ -206,29 +206,57 @@ if page == "Dashboard":
     else:
         st.warning("Grade distribution chart not found.")
     
-elif page == "Performance Analytics":
 
-    st.header("Performance Analytics")
+    elif page == "Performance Analytics":
 
-    charts = [
-        ("Grade Distribution", "grade_distribution.png"),
-        ("Study Time vs Grades", "studytime_vs_grades.png"),
-        ("Absences vs Grades", "absences_vs_grades.png"),
-        ("Gender Analysis", "gender_vs_grades.png"),
-        ("Correlation Heatmap", "correlation_heatmap.png")
-    ]
+        # Analytics page heading
+        st.markdown("""
+            <div style="margin-bottom: 25px;">
+                <p style="color: #2563EB; font-weight: 700; letter-spacing: 2px;">
+                    DATA EXPLORATION
+                </p>
+                <h1 style="margin-bottom: 5px;">Performance Analytics</h1>
+                <p style="color: #64748B; font-size: 16px;">
+                    Discover patterns and relationships in student academic performance.
+                </p>
+            </div>
+        """, unsafe_allow_html=True)
 
-    for title, filename in charts:
+        st.markdown("---")
 
-        path = os.path.join(
-            BASE_DIR,
-            "outputs",
-            filename
-        )
+        # Available analytics charts
+        charts = [
+            ("Grade Distribution", "grade_distribution.png"),
+            ("Study Time vs Grades", "studytime_vs_grades.png"),
+            ("Absences vs Grades", "absences_vs_grades.png"),
+            ("Gender Analysis", "gender_vs_grades.png"),
+            ("Correlation Heatmap", "correlation_heatmap.png")
+        ]
 
-        if os.path.exists(path):
-            st.subheader(title)
-            st.image(path, use_container_width=True)
+        # Display charts in two columns
+        for i in range(0, len(charts), 2):
+
+            col1, col2 = st.columns(2)
+
+            for col, (title, filename) in zip(
+                (col1, col2),
+                charts[i:i+2]
+            ):
+
+                with col:
+
+                    path = os.path.join(
+                        BASE_DIR,
+                        "outputs",
+                        filename
+                    )
+
+                    st.markdown(f"### {title}")
+
+                    if os.path.exists(path):
+                        st.image(path, use_container_width=True)
+                    else:
+                        st.warning(f"{title} chart not found.")
 
 elif page == "AI Grade Predictor":
 
