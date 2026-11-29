@@ -438,7 +438,7 @@ elif page == "Model Comparison":
 
         display_results = results.copy()
 
-         st.dataframe(
+        st.dataframe(
             display_results.style
             .format({
                 "MAE": "{:.4f}",
