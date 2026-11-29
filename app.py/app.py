@@ -13,6 +13,124 @@ MODEL_PATH = os.path.join(
     "student_performance_model.pkl"
 )
 
+# ==============================
+# SPD MODERN UI DESIGN
+# ==============================
+
+st.markdown("""
+<style>
+
+/* Main application background */
+.stApp {
+    background-color: #F4F7FC;
+    color: #17233C;
+}
+
+/* Main content spacing */
+.block-container {
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+    max-width: 1400px;
+}
+
+/* Dark navy sidebar */
+[data-testid="stSidebar"] {
+    background-color: #101B33;
+}
+
+[data-testid="stSidebar"] > div:first-child {
+    background-color: #101B33;
+}
+
+/* Sidebar text */
+[data-testid="stSidebar"] * {
+    color: #FFFFFF;
+}
+
+/* Sidebar navigation */
+[data-testid="stSidebar"] [role="radiogroup"] label {
+    background-color: #192844;
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 7px;
+    border: 1px solid #263957;
+    transition: 0.2s ease;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] label:hover {
+    background-color: #25436D;
+}
+
+/* Main headings */
+h1, h2, h3 {
+    color: #172B4D !important;
+    font-weight: 700 !important;
+}
+
+/* Paragraphs */
+p {
+    color: #53627A;
+}
+
+/* Metric cards */
+[data-testid="stMetric"] {
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 3px 12px rgba(20, 40, 80, 0.05);
+}
+
+/* Metric values */
+[data-testid="stMetricValue"] {
+    color: #2563EB;
+    font-weight: 700;
+}
+
+/* Buttons */
+.stButton > button {
+    background-color: #2563EB;
+    color: #FFFFFF !important;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 22px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.stButton > button:hover {
+    background-color: #1D4ED8;
+    border: none;
+    transform: translateY(-1px);
+}
+
+/* Input fields */
+.stTextInput input,
+.stNumberInput input,
+.stSelectbox div[data-baseweb="select"] {
+    border-radius: 9px;
+}
+
+/* Information boxes */
+[data-testid="stAlert"] {
+    border-radius: 12px;
+}
+
+/* Dataframes */
+[data-testid="stDataFrame"] {
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+}
+
+/* Divider */
+hr {
+    border-color: #E2E8F0;
+}
+
+</style>
+""", unsafe_allow_html=True)
+
+
 st.set_page_config(
     page_title="SPD | Student Performance AI",
     page_icon="🎓",
