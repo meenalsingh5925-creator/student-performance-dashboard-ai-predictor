@@ -191,38 +191,34 @@ if page == "Dashboard":
 
     st.markdown("""
         <style>
-        .kpi-card {
-            background: white;
-            padding: 22px;
-            border-radius: 15px;
-            border: 1px solid #E2E8F0;
-            border-top: 4px solid #2563EB;
-            box-shadow: 0 5px 18px rgba(15, 23, 42, 0.05);
-            min-height: 125px;
-        }
-        .kpi-label {
-            color: #64748B;
-            font-size: 14px;
-            margin-bottom: 12px;
-        }
-        .kpi-value {
-            color: #172B4D;
-            font-size: 29px;
-            font-weight: 750;
-        }
-        .kpi-note {
-            color: #94A3B8;
-            font-size: 12px;
-            margin-top: 5px;
-        }
-        .insight-card {
-            background: #FFFFFF;
-            border: 1px solid #E2E8F0;
-            border-radius: 14px;
-            padding: 18px;
-            min-height: 105px;
+        #spd-hero-title {
+            color: #FFFFFF !important;
+            -webkit-text-fill-color: #FFFFFF !important;
+            font-size: 38px !important;
+            font-weight: 800 !important;
+            margin: 12px 0 !important;
         }
         </style>
+
+        <div style="
+            background: linear-gradient(120deg, #101B33, #1D3B70, #2563EB);
+            padding: 32px;
+            border-radius: 18px;
+            margin-bottom: 28px;
+        ">
+            <div style="color:#BFDBFE; font-size:13px; letter-spacing:2px;">
+                STUDENT PERFORMANCE INTELLIGENCE
+            </div>
+
+            <div id="spd-hero-title">
+                Understand. Analyse. Predict.
+            </div>
+
+            <p style="color:#DBEAFE !important; font-size:16px;">
+                Explore academic patterns and use machine learning
+                to estimate student performance.
+            </p>
+        </div>
     """, unsafe_allow_html=True)
 
     col1, col2, col3 = st.columns(3)
