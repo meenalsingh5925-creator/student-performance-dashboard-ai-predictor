@@ -582,22 +582,21 @@ elif page == "Performance Analytics":
     # PREMIUM ANALYTICS HEADER
     # ==============================
     
-    st.markdown("""
-    <div class="spd-hero">
-        <div class="spd-hero-eyebrow">
-            DATA EXPLORATION & INSIGHTS
-        </div>
+st.markdown("""
+<div class="spd-hero">
+<div class="spd-hero-eyebrow">
+DATA EXPLORATION & INSIGHTS
+</div>
+<div class="spd-hero-title">
+Performance Analytics
+</div>
+<p class="spd-hero-description">
+Discover academic patterns, explore grade distributions
+and understand the factors influencing student performance.
+</p>
+</div>
+""", unsafe_allow_html=True)
 
-        <div class="spd-hero-title">
-            Performance Analytics
-        </div>
-
-        <p class="spd-hero-description">
-            Discover academic patterns, explore grade distributions
-            and understand the factors influencing student performance.
-        </p>
-    </div>
-    """, unsafe_allow_html=True)
     
     # ==============================
     # CHART FILE PATHS
