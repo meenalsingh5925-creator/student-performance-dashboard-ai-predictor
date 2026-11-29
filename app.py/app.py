@@ -378,24 +378,47 @@ elif page == "AI Grade Predictor":
 
 elif page == "Model Comparison":
 
-    st.header("Machine Learning Model Comparison")
+        # Page heading
+        st.markdown("""
+            <div style="margin-bottom: 25px;">
+                <p style="color: #2563EB; font-weight: 700; letter-spacing: 2px;">
+                    MODEL EVALUATION
+                </p>
+                <h1 style="margin-bottom: 5px;">Model Comparison</h1>
+                <p style="color: #64748B; font-size: 16px;">
+                    Compare machine learning models using their evaluation results.
+                </p>
+            </div>
+        """, unsafe_allow_html=True)
 
-    results_path = os.path.join(
-        BASE_DIR,
-        "outputs",
-        "model_comparison.csv"
-    )
+        results_path = os.path.join(
+            BASE_DIR,
+            "outputs",
+            "model_comparison.csv"
+        )
 
-    results = pd.read_csv(results_path)
+        results = pd.read_csv(results_path)
 
-    st.dataframe(
-        results,
-        use_container_width=True
-    )
+        st.markdown("### Model Evaluation Results")
 
-    st.bar_chart(
-        results.set_index("Model")["MAE"]
-    )
+        st.dataframe(
+            results,
+            use_container_width=True,
+            hide_index=True
+        )
+
+        st.markdown("---")
+
+        st.markdown("### Mean Absolute Error (MAE)")
+
+        st.caption(
+            "Lower MAE indicates smaller average prediction errors."
+        )
+
+        st.bar_chart(
+            results.set_index("Model")["MAE"]
+        )
+
 
 elif page == "Feature Insights":
 
