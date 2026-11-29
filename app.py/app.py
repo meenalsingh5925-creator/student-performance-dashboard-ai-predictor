@@ -380,17 +380,16 @@ elif page == "Model Comparison":
 
         # Page heading
         st.markdown("""
-            <div style="margin-bottom: 25px;">
-                <p style="color: #2563EB; font-weight: 700; letter-spacing: 2px;">
-                    MODEL EVALUATION
-                </p>
-                <h1 style="margin-bottom: 5px;">Model Comparison</h1>
-                <p style="color: #64748B; font-size: 16px;">
-                    Compare machine learning models using their evaluation results.
-                </p>
-            </div>
+            <p style="color:#2563EB; font-weight:700; letter-spacing:2px;">
+                MACHINE LEARNING EVALUATION
+            </p>
+            <h1>Model Performance Dashboard</h1>
+            <p style="color:#64748B;">
+                Evaluate and compare different machine learning algorithms.
+            </p>
         """, unsafe_allow_html=True)
 
+        # Load actual model results
         results_path = os.path.join(
             BASE_DIR,
             "outputs",
@@ -399,26 +398,107 @@ elif page == "Model Comparison":
 
         results = pd.read_csv(results_path)
 
-        st.markdown("### Model Evaluation Results")
+        # Identify best model using lowest MAE
+        best_row = results.loc[results["MAE"].idxmin()]
+
+        st.markdown("---")
+        st.markdown("### Performance Overview")
+
+        # Metric cards
+        c1, c2, c3 = st.columns(3)
+
+        c1.metric(
+            "Models Evaluated",
+            len(results)
+        )
+
+        c2.metric(
+            "Best Performing Model",
+            best_row["Model"]
+        )
+
+        c3.metric(
+            "Lowest MAE",
+            f'{best_row["MAE"]:.4f}'
+        )
+
+        st.markdown("---")
+
+        # Best model highlight
+        st.markdown("### 🏆 Best Model")
+
+        st.success(
+            f'{best_row["Model"]} achieved the lowest '
+            f'MAE of {best_row["MAE"]:.4f} and RMSE of '
+            f'{best_row["RMSE"]:.4f}.'
+        )
+
+        # Full comparison table
+        st.markdown("### Detailed Model Comparison")
+
+        display_results = results.copy()
 
         st.dataframe(
-            results,
+            display_results.style
+            .format({
+                "MAE": "{:.4f}",
+                "RMSE": "{:.4f}",
+                "R2 Score": "{:.4f}"
+            })
+            .highlight_min(
+                subset=["MAE", "RMSE"],
+                color="#DCEAFE"
+            )
+            .highlight_max(
+                subset=["R2 Score"],
+                color="#DCEAFE"
+            ),
             use_container_width=True,
             hide_index=True
         )
 
         st.markdown("---")
 
-        st.markdown("### Mean Absolute Error (MAE)")
+        # MAE comparison
+        st.markdown("### Mean Absolute Error")
 
         st.caption(
-            "Lower MAE indicates smaller average prediction errors."
+            "Lower MAE means the model's predictions are closer "
+            "to the actual student grades."
+        )
+
+        chart_data = results.set_index("Model")[["MAE"]]
+
+        st.bar_chart(
+            chart_data,
+            color="#2563EB"
+        )
+
+        # RMSE comparison
+        st.markdown("### Root Mean Squared Error")
+
+        st.caption(
+            "Lower RMSE indicates smaller prediction errors, "
+            "with larger errors penalized more heavily."
         )
 
         st.bar_chart(
-            results.set_index("Model")["MAE"]
+            results.set_index("Model")[["RMSE"]],
+            color="#60A5FA"
         )
 
+        # R2 comparison
+        st.markdown("### R² Score Comparison")
+
+        st.caption(
+            "Higher R² indicates that the model explains more "
+            "variation in the target grades."
+        )
+
+        st.bar_chart(
+            results.set_index("Model")[["R2 Score"]],
+            color="#2563EB"
+        )
 
 elif page == "Feature Insights":
 
