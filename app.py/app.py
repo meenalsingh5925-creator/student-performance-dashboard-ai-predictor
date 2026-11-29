@@ -543,60 +543,162 @@ if page == "Dashboard":
 
 elif page == "Performance Analytics":
 
-        st.title("📊 Performance Analytics")
-        st.caption(
-            "Explore academic trends, grade patterns and student insights."
-        )
+    # ==============================
+    # PAGE HEADER
+    # ==============================
 
-        st.markdown("---")
+    st.markdown("""
+    <div style="
+        background:linear-gradient(115deg,#0B1730,#173B70,#2563EB);
+        padding:32px;
+        border-radius:20px;
+        margin-bottom:28px;
+    ">
+        <div style="
+            color:#BFDBFE;
+            font-size:12px;
+            font-weight:700;
+            letter-spacing:2px;
+        ">
+            DATA EXPLORATION & INSIGHTS
+        </div>
 
-        st.subheader("Academic Performance Analysis")
+        <h1 style="
+            color:#FFFFFF !important;
+            -webkit-text-fill-color:#FFFFFF !important;
+            font-size:32px !important;
+            margin:12px 0 !important;
+        ">
+            Performance Analytics
+        </h1>
 
-        chart1 = os.path.join(BASE_DIR, "outputs", "grade_distribution.png")
-        chart2 = os.path.join(BASE_DIR, "outputs", "studytime_vs_grades.png")
-        chart3 = os.path.join(BASE_DIR, "outputs", "absences_vs_grades.png")
-        chart4 = os.path.join(BASE_DIR, "outputs", "gender_vs_grades.png")
-        chart5 = os.path.join(BASE_DIR, "outputs", "correlation_heatmap.png")
+        <p style="
+            color:#E2ECFF !important;
+            font-size:14px;
+            margin:0;
+        ">
+            Discover academic patterns, understand influencing
+            factors and explore student performance trends.
+        </p>
+    </div>
+    """, unsafe_allow_html=True)
 
-        col1, col2 = st.columns(2)
+    # ==============================
+    # CHART PATHS
+    # ==============================
 
-        with col1:
-            st.markdown("#### Grade Distribution")
+    chart1 = os.path.join(BASE_DIR, "outputs", "grade_distribution.png")
+    chart2 = os.path.join(BASE_DIR, "outputs", "studytime_vs_grades.png")
+    chart3 = os.path.join(BASE_DIR, "outputs", "absences_vs_grades.png")
+    chart4 = os.path.join(BASE_DIR, "outputs", "gender_vs_grades.png")
+    chart5 = os.path.join(BASE_DIR, "outputs", "correlation_heatmap.png")
+
+    # ==============================
+    # ANALYTICS OVERVIEW
+    # ==============================
+
+    st.markdown("""
+    <h3 style="color:#172B4D;">Academic Performance Overview</h3>
+    <p style="color:#8492A8;font-size:13px;">
+        Visual analysis of the UCI Mathematics student dataset.
+    </p>
+    """, unsafe_allow_html=True)
+
+    st.write("")
+
+    # ==============================
+    # CHART CARD 1 & 2
+    # ==============================
+
+    col1, col2 = st.columns(2, gap="large")
+
+    with col1:
+        with st.container(border=True):
+            st.markdown("### Grade Distribution")
+            st.caption("Understand the distribution of final student grades.")
+
             if os.path.exists(chart1):
                 st.image(chart1, use_container_width=True)
             else:
                 st.warning("Grade distribution chart not found.")
 
-        with col2:
-            st.markdown("#### Study Time vs Grades")
+    with col2:
+        with st.container(border=True):
+            st.markdown("### Study Time vs Grades")
+            st.caption("Explore the relationship between study time and grades.")
+
             if os.path.exists(chart2):
                 st.image(chart2, use_container_width=True)
             else:
                 st.warning("Study time chart not found.")
 
-        col3, col4 = st.columns(2)
+    st.write("")
 
-        with col3:
-            st.markdown("#### Absences vs Grades")
+    # ==============================
+    # CHART CARD 3 & 4
+    # ==============================
+
+    col3, col4 = st.columns(2, gap="large")
+
+    with col3:
+        with st.container(border=True):
+            st.markdown("### Absences vs Grades")
+            st.caption("Explore how student absences relate to performance.")
+
             if os.path.exists(chart3):
                 st.image(chart3, use_container_width=True)
             else:
                 st.warning("Absences chart not found.")
 
-        with col4:
-            st.markdown("#### Gender vs Grades")
+    with col4:
+        with st.container(border=True):
+            st.markdown("### Gender vs Grades")
+            st.caption("Compare grade patterns across gender groups.")
+
             if os.path.exists(chart4):
                 st.image(chart4, use_container_width=True)
             else:
                 st.warning("Gender chart not found.")
 
-        st.markdown("---")
-        st.subheader("Correlation Analysis")
+    # ==============================
+    # CORRELATION ANALYSIS
+    # ==============================
+
+    st.markdown("""
+    <div style="margin-top:25px;margin-bottom:15px;">
+        <h3 style="color:#172B4D;">Correlation Analysis</h3>
+        <p style="color:#8492A8;font-size:13px;">
+            Examine relationships between numerical student variables.
+        </p>
+    </div>
+    """, unsafe_allow_html=True)
+
+    with st.container(border=True):
+        st.markdown("### Student Feature Correlation Heatmap")
+
+        st.caption(
+            "A visual overview of correlations among the dataset's numerical variables."
+        )
 
         if os.path.exists(chart5):
             st.image(chart5, use_container_width=True)
         else:
             st.warning("Correlation heatmap not found.")
+
+    # ==============================
+    # FOOTER
+    # ==============================
+
+    st.markdown("""
+    <div style="
+        text-align:center;
+        color:#94A3B8;
+        font-size:11px;
+        padding:25px 0 5px 0;
+    ">
+        SPD · ACADEMIC DATA ANALYTICS
+    </div>
+    """, unsafe_allow_html=True)
 
 elif page == "AI Grade Predictor":
 
