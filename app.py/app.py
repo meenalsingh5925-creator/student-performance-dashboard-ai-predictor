@@ -701,47 +701,68 @@ SPD · STUDENT PERFORMANCE INTELLIGENCE
 
 elif page == "AI Grade Predictor":
 
-        # Professional page heading
-        st.markdown("""
-            <div style="margin-bottom: 20px;">
-                <p style="color: #2563EB; font-weight: 700; letter-spacing: 2px;">
-                    MACHINE LEARNING
-                </p>
-                <h1 style="margin-bottom: 5px;">AI Grade Predictor</h1>
-                <p style="color: #64748B; font-size: 16px;">
-                    Estimate student academic performance using machine learning.
-                </p>
-            </div>
-        """, unsafe_allow_html=True)
+    # ==============================
+    # PREMIUM AI PREDICTOR HEADER
+    # ==============================
 
-        st.info(
-            "Enter student information to estimate a final grade. "
-            "This is an experimental estimate, not an actual grade."
+    st.markdown("""
+<div class="spd-hero">
+<div class="spd-hero-eyebrow">
+MACHINE LEARNING & INTELLIGENCE
+</div>
+<div class="spd-hero-title">
+AI Grade Predictor
+</div>
+<p class="spd-hero-description">
+Predict student academic performance using our trained
+machine learning model and individual student information.
+</p>
+</div>
+""", unsafe_allow_html=True)
+
+    st.info(
+        "Enter student information to estimate a final grade. "
+        "This is an experimental estimate, not an actual grade."
+    )
+
+    # ==============================
+    # LOAD REFERENCE DATA
+    # ==============================
+
+    @st.cache_data
+    def load_reference_data():
+        return pd.read_csv(
+            os.path.join(BASE_DIR, "data", "student-mat.csv"),
+            sep=";"
         )
 
-        @st.cache_data
-        def load_reference_data():
-            return pd.read_csv(
-                os.path.join(BASE_DIR, "data", "student-mat.csv"),
-                sep=";"
-            )
+    reference_df = load_reference_data()
 
-        reference_df = load_reference_data()
+    input_data = {}
 
-        input_data = {}
+    # ==============================
+    # STUDENT INPUT SECTION
+    # ==============================
 
-        st.markdown("### Student Information")
-        st.caption("Enter the details below to generate an estimated final grade.")
+    st.markdown("## Student Information")
+    st.caption(
+        "Complete the student profile below. "
+        "All available model input features are included."
+    )
 
-        input_columns = st.columns(3)
+    st.markdown("### Enter Student Details")
 
-        student_features = reference_df.drop(
-            columns=["G1", "G2", "G3"]
-        ).columns
+    input_columns = st.columns(3, gap="large")
 
-        for index, column in enumerate(student_features):
+    student_features = reference_df.drop(
+        columns=["G1", "G2", "G3"]
+    ).columns
 
-            with input_columns[index % 3]:
+    for index, column in enumerate(student_features):
+
+        with input_columns[index % 3]:
+
+            with st.container(border=True):
 
                 if pd.api.types.is_numeric_dtype(reference_df[column]):
 
@@ -751,6 +772,7 @@ elif page == "AI Grade Predictor":
 
                     if numeric_values.empty:
                         input_data[column] = 0
+
                     else:
                         minimum = int(numeric_values.min())
                         maximum = int(numeric_values.max())
@@ -758,6 +780,7 @@ elif page == "AI Grade Predictor":
 
                         if minimum == maximum:
                             input_data[column] = minimum
+
                         else:
                             input_data[column] = st.number_input(
                                 column,
@@ -779,44 +802,81 @@ elif page == "AI Grade Predictor":
                         options
                     )
 
-        st.markdown("---")
+    # ==============================
+    # PREDICTION SECTION
+    # ==============================
 
-        st.markdown("### Generate Prediction")
+    st.markdown("---")
 
-        if st.button("Predict Final Grade", use_container_width=True):
+    st.markdown("## Generate AI Prediction")
 
-            input_df = pd.DataFrame([input_data])
+    st.caption(
+        "Once all student details are entered, "
+        "click below to estimate the final mathematics grade."
+    )
 
-            input_df = input_df.reindex(
-                columns=model.feature_names_in_
+    if st.button(
+        "Generate Final Grade Prediction",
+        use_container_width=True
+    ):
+
+        input_df = pd.DataFrame([input_data])
+
+        input_df = input_df.reindex(
+            columns=model.feature_names_in_
+        )
+
+        categorical_columns = reference_df.select_dtypes(
+            include=["object"]
+        ).columns.tolist()
+
+        for column in categorical_columns:
+            input_df[column] = (
+                input_df[column].astype(str).astype(object)
             )
 
-            categorical_columns = reference_df.select_dtypes(
-                include=["object"]
-            ).columns.tolist()
+        for column in input_df.columns:
+            if column not in categorical_columns:
+                input_df[column] = pd.to_numeric(
+                    input_df[column]
+                ).astype("int64")
 
-            for column in categorical_columns:
-                input_df[column] = (
-                    input_df[column].astype(str).astype(object)
-                )
+        prediction = model.predict(input_df)[0]
 
-            for column in input_df.columns:
-                if column not in categorical_columns:
-                    input_df[column] = pd.to_numeric(
-                        input_df[column]
-                    ).astype("int64")
+        prediction = max(0, min(20, prediction))
 
-            prediction = model.predict(input_df)[0]
+        # ==============================
+        # PREMIUM PREDICTION RESULT
+        # ==============================
 
-            prediction = max(0, min(20, prediction))
+        st.markdown("---")
 
-            st.success(
-                f"Estimated Final Grade: {prediction:.2f} / 20"
+        st.markdown("## Prediction Result")
+
+        with st.container(border=True):
+
+            st.markdown(
+                "### Estimated Final Mathematics Grade"
+            )
+
+            st.metric(
+                label="AI Predicted Grade",
+                value=f"{prediction:.2f} / 20"
+            )
+
+            st.progress(
+                float(prediction) / 20
             )
 
             st.caption(
-                "Predictions are experimental estimates and may be inaccurate."
+                "Prediction generated successfully using the trained "
+                "machine learning model."
             )
+
+        st.info(
+            "Predictions are experimental estimates and may be inaccurate. "
+            "They should not be treated as actual academic results."
+        )
 
 elif page == "Model Comparison":
 
