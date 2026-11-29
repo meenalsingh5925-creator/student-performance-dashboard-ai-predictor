@@ -438,20 +438,18 @@ elif page == "Model Comparison":
 
         display_results = results.copy()
 
-        st.dataframe(
+         st.dataframe(
             display_results.style
             .format({
                 "MAE": "{:.4f}",
                 "RMSE": "{:.4f}",
                 "R2 Score": "{:.4f}"
             })
-            .highlight_min(
-                subset=["MAE", "RMSE"],
-                color="#DCEAFE"
-            )
-            .highlight_max(
-                subset=["R2 Score"],
-                color="#DCEAFE"
+            .set_properties(
+                **{
+                    "color": "#172B4D",
+                    "background-color": "#FFFFFF"
+                }
             ),
             use_container_width=True,
             hide_index=True
