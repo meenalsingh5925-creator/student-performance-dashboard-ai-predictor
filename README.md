@@ -1,53 +1,60 @@
 # 🎓 Student Performance Dashboard & AI Predictor
 
-An interactive student performance analytics and machine learning application built using Python, Scikit-learn, Pandas and Streamlit.
+An interactive **Student Performance Analytics and Machine Learning Application** built with Python, Pandas, Scikit-learn and Streamlit.
 
-## 🚀 Live Application
+Explore academic performance patterns, analyse student data through interactive visualizations, compare regression models, and estimate final grades using a trained Random Forest model.
 
-**Try the live app here:**
+## 🚀 Live Demo
 
-https://student-performance-ai-nvaprhkzhxy7zusfqtuztw.streamlit.app/
+**[Launch Student Performance Dashboard](https://student-performance-ai-nvaprhkzhxy7zusfqtuztw.streamlit.app/)**
 
 ## 📌 Project Overview
 
-The Student Performance Dashboard (SPD) analyzes student academic data and provides an interactive interface to explore performance patterns and estimate final grades using a trained machine learning model.
+The **Student Performance Dashboard (SPD)** is a data analytics and machine learning project designed to explore student academic performance.
 
-The project uses the UCI Student Performance Mathematics dataset.
+Using the UCI Student Performance Mathematics dataset, the application provides interactive analytics and a machine learning-based grade prediction interface.
 
-## ✨ Features
+It brings together data analysis, visualization and predictive modelling in one Streamlit application.
 
-- **Student Performance Dashboard:** Overview of the dataset and academic performance.
-- **Performance Analytics:** Visualizations of grade distributions, study time, absences and other factors.
-- **AI Grade Predictor:** Predicts estimated final grades using student information.
-- **Model Comparison:** Displays machine learning model comparison results.
-- **Feature Insights:** Explores feature importance.
-- **Interactive Interface:** Built using Streamlit.
+## ✨ Key Features
+
+- **Student Performance Dashboard:** Displays an overview of the dataset and key academic indicators.
+- **Performance Analytics:** Explores grade distributions and relationships between study time, absences and academic performance.
+- **AI Grade Predictor:** Estimates a student's final grade using individual student information.
+- **Model Comparison:** Presents the performance comparison of different regression models.
+- **Feature Insights:** Highlights the features contributing to model predictions.
+- **Interactive Interface:** Provides a multi-page dashboard built with Streamlit.
 
 ## 🧠 Machine Learning
 
-The project explores three regression models:
+The project explores three regression algorithms:
 
-- Dummy Regressor
-- Linear Regression
-- Random Forest Regressor
+1. Dummy Regressor
+2. Linear Regression
+3. Random Forest Regressor
 
-The preprocessing pipeline uses:
-- ColumnTransformer
-- OneHotEncoder
+**Final Prediction Model:** Random Forest Regressor
+
+### Data Preprocessing
+
+The machine learning pipeline uses:
+
+- `ColumnTransformer`
+- `OneHotEncoder`
 - Numerical feature passthrough
 
-The final prediction model is a trained Random Forest Regressor.
+The trained model is saved using Joblib and loaded by the Streamlit application for predictions.
 
 ## 🛠️ Technologies Used
 
-- Python
-- Pandas
-- NumPy
-- Matplotlib
-- Seaborn
-- Scikit-learn
-- Joblib
-- Streamlit
+| Technology | Purpose |
+|---|---|
+| Python | Core programming |
+| Pandas & NumPy | Data manipulation and analysis |
+| Matplotlib & Seaborn | Data visualization |
+| Scikit-learn | Machine learning and preprocessing |
+| Joblib | Model serialization |
+| Streamlit | Interactive web application |
 
 ## 📂 Project Structure
 
@@ -77,19 +84,27 @@ student-performance-ai/
 
 ## ▶️ Run Locally
 
-Clone the repository:
+Follow these steps to run the project on your computer.
+
+**1. Clone the repository**
 
 ```bash
 git clone https://github.com/meenalsingh5925-creator/student-performance-ai.git
 ```
 
-Install dependencies:
+**2. Navigate to the project directory**
+
+```bash
+cd student-performance-ai
+```
+
+**3. Install the required dependencies**
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Run the Streamlit application:
+**4. Run the Streamlit application**
 
 ```bash
 streamlit run app.py/app.py
@@ -97,26 +112,31 @@ streamlit run app.py/app.py
 
 ## 📊 Dataset
 
-UCI Student Performance Dataset – Mathematics.
+**Source:** UCI Student Performance Dataset – Mathematics
 
-## 🎯 Project Goals
+The dataset contains student-related information used to explore academic performance and train the regression models.
 
-- Explore student academic performance through data analytics.
-- Understand relationships between student characteristics and final grades.
-- Apply machine learning regression techniques.
-- Build and deploy an interactive predictive application.
+## 🎯 Project Objectives
+
+- Analyse student academic performance using Python.
+- Explore patterns and relationships within educational data.
+- Apply and compare machine learning regression algorithms.
+- Understand feature importance in predictive modelling.
+- Develop and deploy an interactive machine learning application.
 
 ## ⚠️ Disclaimer
 
-Predicted grades are experimental estimates and should not be treated as actual academic results or used as the sole basis for educational decisions.
+The predicted grades are experimental estimates generated by a machine learning model. They are not actual academic results and should not be used as the sole basis for educational decisions.
 
 ## 👩‍💻 Author
 
-**Meenal Singh**
-
-BS Data Science and Applications  
+**Meenal Singh**  
+BS in Data Science and Applications  
 Indian Institute of Technology Madras
 
-[GitHub](https://github.com/meenalsingh5925-creator)
+- **GitHub:** [meenalsingh5925-creator](https://github.com/meenalsingh5925-creator)
+- **Portfolio:** [Visit My Portfolio](https://sites.google.com/view/meenalsingh/home)
 
-[Portfolio](https://sites.google.com/view/meenalsingh/home)
+---
+
+*Built as a hands-on project combining data analytics, machine learning and web application development.*
