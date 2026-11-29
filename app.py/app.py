@@ -548,16 +548,16 @@ elif page == "Performance Analytics":
     # ==============================
     
     st.markdown("""
-<div style="background:linear-gradient(120deg,#0B1730,#173B70,#2563EB);padding:40px;border-radius:22px;margin-bottom:30px;">
-    <div style="color:#BFDBFE !important;-webkit-text-fill-color:#BFDBFE !important;font-size:12px;font-weight:700;letter-spacing:2.5px;margin-bottom:16px;">
-        DATA EXPLORATION & INSIGHTS
-    </div>
-    <div style="color:#FFFFFF !important;-webkit-text-fill-color:#FFFFFF !important;font-size:38px;font-weight:800;line-height:1.3;margin-bottom:14px;">
-        Performance Analytics
-    </div>
-    <div style="color:#FFFFFF !important;-webkit-text-fill-color:#FFFFFF !important;font-size:15px;line-height:1.7;">
-        Discover academic patterns, explore grade distributions and understand the factors influencing student performance.
-    </div>
+<div style="background:linear-gradient(120deg,#101B33,#2563EB);padding:30px;border-radius:16px;margin-bottom:25px;">
+<p style="color:#BFDBFE !important;-webkit-text-fill-color:#BFDBFE !important;font-size:13px;letter-spacing:2px;">
+DATA EXPLORATION & INSIGHTS
+</p>
+<div style="color:white !important;-webkit-text-fill-color:white !important;font-size:34px;font-weight:800;line-height:1.4;margin:10px 0;">
+Performance Analytics
+</div>
+<p style="color:#FFFFFF !important;-webkit-text-fill-color:#FFFFFF !important;font-size:16px;">
+Discover academic patterns, explore grade distributions and understand the factors influencing student performance.
+</p>
 </div>
 """, unsafe_allow_html=True)
 
