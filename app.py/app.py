@@ -591,29 +591,130 @@ elif page == "Feature Insights":
             "Note: Feature importance describes the model's use of "
             "features. It does not establish cause and effect."
         )
-
+    
 elif page == "About Project":
 
-    st.header("About SPD")
+        st.markdown("""
+            <p style="color:#2563EB; font-weight:700; letter-spacing:2px;">
+                PROJECT OVERVIEW
+            </p>
+            <h1>About SPD</h1>
+            <p style="color:#64748B; font-size:17px;">
+                Student Performance Dashboard & AI Prediction
+            </p>
+        """, unsafe_allow_html=True)
 
-    st.write("""
-    SPD is a student performance analysis and prediction project.
+        st.markdown("---")
 
-    **Dataset:** UCI Student Performance - Mathematics dataset.
+        st.markdown("### 🎓 Project Introduction")
 
-    **Technologies:**
-    - Python
-    - Pandas and NumPy
-    - Matplotlib and Seaborn
-    - Scikit-learn
-    - Streamlit
+        st.write("""
+        SPD is a data analytics and machine learning project designed
+        to explore student academic performance and estimate final grades.
 
-    **Machine Learning Models:**
-    - Dummy Regressor
-    - Linear Regression
-    - Random Forest Regressor
+        It combines interactive data visualization, statistical analysis,
+        feature importance, and machine learning predictions in one
+        Streamlit application.
+        """)
 
-    **Prediction Target:** Final student grade (G3).
+        st.markdown("### 🎯 Project Objectives")
 
-    This project is for educational and analytical purposes.
-    """)
+        col1, col2 = st.columns(2)
+
+        with col1:
+            st.info("📊 Analyze student performance patterns")
+            st.info("📈 Visualize academic data and relationships")
+
+        with col2:
+            st.info("🤖 Compare machine learning models")
+            st.info("🎯 Estimate final student grades")
+
+        st.markdown("---")
+
+        st.markdown("### 📁 Dataset Information")
+
+        c1, c2, c3 = st.columns(3)
+
+        c1.metric("Total Students", "395")
+        c2.metric("Total Features", "30")
+        c3.metric("Prediction Target", "G3")
+
+        st.write("""
+        **Dataset:** UCI Student Performance – Mathematics dataset.
+
+        The dataset contains student demographic, family, social,
+        and academic information.
+        """)
+
+        st.markdown("---")
+
+        st.markdown("### 🛠️ Technology Stack")
+
+        tech_col1, tech_col2 = st.columns(2)
+
+        with tech_col1:
+            st.markdown("**Programming & Data Analysis**")
+            st.write("- Python")
+            st.write("- Pandas")
+            st.write("- NumPy")
+            st.write("- Matplotlib")
+            st.write("- Seaborn")
+
+        with tech_col2:
+            st.markdown("**Machine Learning & Deployment**")
+            st.write("- Scikit-learn")
+            st.write("- Random Forest")
+            st.write("- Streamlit")
+            st.write("- GitHub")
+
+        st.markdown("---")
+
+        st.markdown("### 🤖 Machine Learning Models")
+
+        st.write("""
+        Three regression models were evaluated:
+        - Dummy Regressor
+        - Linear Regression
+        - Random Forest Regressor
+        """)
+
+        st.success(
+            "Random Forest achieved the lowest MAE among the "
+            "three evaluated models."
+        )
+
+        st.markdown("---")
+
+        st.markdown("### 🔄 Project Workflow")
+
+        st.write("""
+        1. Dataset collection and exploration
+        2. Data cleaning and preprocessing
+        3. Exploratory data analysis
+        4. Model training and evaluation
+        5. Feature importance analysis
+        6. Interactive grade prediction
+        7. Streamlit deployment
+        """)
+
+        st.markdown("---")
+
+        st.markdown("### 👩‍💻 Project Developer")
+
+        st.markdown("""
+        **Meenal Singh**
+
+        BS in Data Science and Applications  
+        Indian Institute of Technology Madras
+
+        **Project:** Student Performance Dashboard & AI Prediction
+        """)
+
+        st.markdown("---")
+
+        st.caption(
+            "SPD is an educational project. Predictions are estimates "
+            "and should not be treated as actual academic results."
+        )
+
+
