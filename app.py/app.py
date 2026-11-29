@@ -159,103 +159,126 @@ page = st.sidebar.radio(
         "About Project"
     ]
 )
-
 if page == "Dashboard":
 
-    # Dashboard heading
     st.markdown("""
-        <div style="margin-bottom: 25px;">
-            <p style="color: #2563EB; font-weight: 700; letter-spacing: 2px;">
-                STUDENT PERFORMANCE AI
-            </p>
-            <h1 style="margin-bottom: 5px;">Student Performance Overview</h1>
-            <p style="color: #64748B; font-size: 16px;">
-                Explore academic patterns, student data and machine learning insights.
+        <div style="
+            background: linear-gradient(120deg, #101B33 0%, #1D3B70 65%, #2563EB 100%);
+            padding: 32px;
+            border-radius: 18px;
+            margin-bottom: 28px;
+            color: white;
+        ">
+            <div style="font-size: 13px; letter-spacing: 2px; color: #BFDBFE;">
+                STUDENT PERFORMANCE INTELLIGENCE
+            </div>
+            <h1 style="color: white; margin: 12px 0 8px 0;">
+                Understand. Analyse. Predict.
+            </h1>
+            <p style="color: #DBEAFE; font-size: 16px; margin-bottom: 0;">
+                Explore academic patterns and use machine learning
+                to estimate student performance.
             </p>
         </div>
     """, unsafe_allow_html=True)
 
-    # Key project metrics
-    c1, c2, c3 = st.columns(3)
+    st.markdown("### Dashboard Overview")
 
-    c1.metric("📚 Total Students", "395")
-    c2.metric("📊 Total Features", "30")
-    c3.metric("🎯 Prediction Target", "Final Grade (G3)")
+    st.markdown("""
+        <style>
+        .kpi-card {
+            background: white;
+            padding: 22px;
+            border-radius: 15px;
+            border: 1px solid #E2E8F0;
+            border-top: 4px solid #2563EB;
+            box-shadow: 0 5px 18px rgba(15, 23, 42, 0.05);
+            min-height: 125px;
+        }
+        .kpi-label {
+            color: #64748B;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+        .kpi-value {
+            color: #172B4D;
+            font-size: 29px;
+            font-weight: 750;
+        }
+        .kpi-note {
+            color: #94A3B8;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+        .insight-card {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 14px;
+            padding: 18px;
+            min-height: 105px;
+        }
+        </style>
+    """, unsafe_allow_html=True)
 
-    st.markdown("---")
+    col1, col2, col3 = st.columns(3)
 
-    # Introduction
-    st.markdown("### Welcome to your Student Performance Dashboard")
+    with col1:
+        st.markdown("""
+            <div class="kpi-card">
+                <div class="kpi-label">👩‍🎓 Total Students</div>
+                <div class="kpi-value">395</div>
+                <div class="kpi-note">Students in the dataset</div>
+            </div>
+        """, unsafe_allow_html=True)
 
-    st.write(
-        "This platform uses data analytics and machine learning "
-        "to explore student performance patterns and estimate final grades."
-    )
+    with col2:
+        st.markdown("""
+            <div class="kpi-card">
+                <div class="kpi-label">📊 Input Features</div>
+                <div class="kpi-value">30</div>
+                <div class="kpi-note">Factors used for prediction</div>
+            </div>
+        """, unsafe_allow_html=True)
 
-    # Grade distribution chart
-    st.markdown("### 📈 Student Grade Distribution")
+    with col3:
+        st.markdown("""
+            <div class="kpi-card">
+                <div class="kpi-label">🎯 Prediction Target</div>
+                <div class="kpi-value">G3 / 20</div>
+                <div class="kpi-note">Final student grade</div>
+            </div>
+        """, unsafe_allow_html=True)
+
+    st.write("")
+
+    st.markdown("### Explore Student Performance")
+
+    st.markdown("""
+        <div class="insight-card">
+            <h4 style="color:#172B4D; margin:0 0 8px 0;">
+                📈 Academic Performance
+            </h4>
+            <p style="color:#64748B; margin:0;">
+                Examine how final grades are distributed across the
+                students in the dataset.
+            </p>
+        </div>
+    """, unsafe_allow_html=True)
+
+    st.write("")
 
     image_path = os.path.join(
-        BASE_DIR,
-        "outputs",
-        "grade_distribution.png"
+        BASE_DIR, "outputs", "grade_distribution.png"
     )
 
     if os.path.exists(image_path):
         st.image(image_path, use_container_width=True)
     else:
         st.warning("Grade distribution chart not found.")
-    
-elif page == "Performance Analytics":
 
-        # Analytics page heading
-        st.markdown("""
-            <div style="margin-bottom: 25px;">
-                <p style="color: #2563EB; font-weight: 700; letter-spacing: 2px;">
-                    DATA EXPLORATION
-                </p>
-                <h1 style="margin-bottom: 5px;">Performance Analytics</h1>
-                <p style="color: #64748B; font-size: 16px;">
-                    Discover patterns and relationships in student academic performance.
-                </p>
-            </div>
-        """, unsafe_allow_html=True)
-
-        st.markdown("---")
-
-        # Available analytics charts
-        charts = [
-            ("Grade Distribution", "grade_distribution.png"),
-            ("Study Time vs Grades", "studytime_vs_grades.png"),
-            ("Absences vs Grades", "absences_vs_grades.png"),
-            ("Gender Analysis", "gender_vs_grades.png"),
-            ("Correlation Heatmap", "correlation_heatmap.png")
-        ]
-
-        # Display charts in two columns
-        for i in range(0, len(charts), 2):
-
-            col1, col2 = st.columns(2)
-
-            for col, (title, filename) in zip(
-                (col1, col2),
-                charts[i:i+2]
-            ):
-
-                with col:
-
-                    path = os.path.join(
-                        BASE_DIR,
-                        "outputs",
-                        filename
-                    )
-
-                    st.markdown(f"### {title}")
-
-                    if os.path.exists(path):
-                        st.image(path, use_container_width=True)
-                    else:
-                        st.warning(f"{title} chart not found.")
+    st.caption(
+        "Dataset: UCI Student Performance — Mathematics (395 records)."
+    )
 
 elif page == "AI Grade Predictor":
 
