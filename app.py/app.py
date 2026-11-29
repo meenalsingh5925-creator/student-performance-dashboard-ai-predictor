@@ -163,28 +163,36 @@ page = st.sidebar.radio(
 if page == "Dashboard":
 
     st.markdown("""
+        <style>
+        #spd-hero-title,
+        #spd-hero-title * {
+            color: #FFFFFF !important;
+            -webkit-text-fill-color: #FFFFFF !important;
+            opacity: 1 !important;
+        }
+        </style>
+
         <div style="
             background: linear-gradient(120deg, #101B33, #1D3B70, #2563EB);
             padding: 35px;
             border-radius: 18px;
             margin-bottom: 28px;
         ">
-            <p style="color:#BFDBFE; font-size:13px; letter-spacing:2px;">
+            <p style="color:#BFDBFE !important; letter-spacing:2px; font-size:13px;">
                 STUDENT PERFORMANCE INTELLIGENCE
             </p>
-            <div style="
-            color: #FFFFFF !important;
-            -webkit-text-fill-color: #FFFFFF !important;
-            font-size: 38px;
-            font-weight: 800;
-            line-height: 1.3;
-            margin: 12px 0;
-            display: block;
+
+            <div id="spd-hero-title" style="
+                color:#FFFFFF !important;
+                -webkit-text-fill-color:#FFFFFF !important;
+                font-size:38px;
+                font-weight:800;
+                line-height:1.3;
+                margin:12px 0;
             ">
-            <span style="color:#FFFFFF !important; -webkit-text-fill-color:#FFFFFF !important;">
-            Understand. Analyse. Predict.
-            </span>
+                Understand. Analyse. Predict.
             </div>
+
             <p style="color:#DBEAFE !important; font-size:16px;">
                 Explore academic patterns and use machine learning
                 to estimate student performance.
@@ -268,6 +276,71 @@ if page == "Dashboard":
     st.caption(
         "Dataset: UCI Student Performance — Mathematics (395 records)."
     )
+
+elif page == "Performance Analytics":
+
+    st.markdown("""
+        <div style="
+            background: linear-gradient(120deg, #101B33, #1D3B70, #2563EB);
+            padding: 28px;
+            border-radius: 16px;
+            margin-bottom: 25px;
+        ">
+            <h2 style="color:#FFFFFF !important; margin:0;">
+                Performance Analytics
+            </h2>
+            <p style="color:#DBEAFE !important; margin:10px 0 0 0;">
+                Explore academic trends, grade patterns and student insights.
+            </p>
+        </div>
+    """, unsafe_allow_html=True)
+
+    st.markdown("### Academic Performance Analysis")
+
+    chart1 = os.path.join(BASE_DIR, "outputs", "grade_distribution.png")
+    chart2 = os.path.join(BASE_DIR, "outputs", "studytime_vs_grades.png")
+    chart3 = os.path.join(BASE_DIR, "outputs", "absences_vs_grades.png")
+    chart4 = os.path.join(BASE_DIR, "outputs", "gender_vs_grades.png")
+    chart5 = os.path.join(BASE_DIR, "outputs", "correlation_heatmap.png")
+
+    col1, col2 = st.columns(2)
+
+    with col1:
+        st.markdown("#### Grade Distribution")
+        if os.path.exists(chart1):
+            st.image(chart1, use_container_width=True)
+        else:
+            st.warning("Grade distribution chart not found.")
+
+    with col2:
+        st.markdown("#### Study Time vs Grades")
+        if os.path.exists(chart2):
+            st.image(chart2, use_container_width=True)
+        else:
+            st.warning("Study time chart not found.")
+
+    col3, col4 = st.columns(2)
+
+    with col3:
+        st.markdown("#### Absences vs Grades")
+        if os.path.exists(chart3):
+            st.image(chart3, use_container_width=True)
+        else:
+            st.warning("Absences chart not found.")
+
+    with col4:
+        st.markdown("#### Gender vs Grades")
+        if os.path.exists(chart4):
+            st.image(chart4, use_container_width=True)
+        else:
+            st.warning("Gender chart not found.")
+
+    st.markdown("### Correlation Analysis")
+
+    if os.path.exists(chart5):
+        st.image(chart5, use_container_width=True)
+    else:
+        st.warning("Correlation heatmap not found.")
 
 elif page == "AI Grade Predictor":
 
