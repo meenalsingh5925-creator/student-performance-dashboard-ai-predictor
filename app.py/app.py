@@ -163,43 +163,32 @@ page = st.sidebar.radio(
 if page == "Dashboard":
 
     st.markdown("""
-        <style>
-        #spd-hero-title,
-        #spd-hero-title * {
-            color: #FFFFFF !important;
-            -webkit-text-fill-color: #FFFFFF !important;
-            opacity: 1 !important;
-        }
-        </style>
-
-        <div style="
-            background: linear-gradient(120deg, #101B33, #1D3B70, #2563EB);
-            padding: 35px;
-            border-radius: 18px;
-            margin-bottom: 28px;
+    <div style="
+        background: linear-gradient(120deg, #101B33, #2563EB);
+        padding: 30px;
+        border-radius: 16px;
+        margin-bottom: 25px;
+    ">
+        <p style="color:#BFDBFE !important; font-size:13px; letter-spacing:2px;">
+            STUDENT PERFORMANCE INTELLIGENCE
+        </p>
+        <h1 style="
+            color:white !important;
+            -webkit-text-fill-color:white !important;
+            font-size:34px !important;
+            font-weight:800 !important;
+            line-height:1.4 !important;
+            margin:10px 0 !important;
         ">
-            <p style="color:#BFDBFE !important; letter-spacing:2px; font-size:13px;">
-                STUDENT PERFORMANCE INTELLIGENCE
-            </p>
-
-            <div id="spd-hero-title" style="
-                color:#FFFFFF !important;
-                -webkit-text-fill-color:#FFFFFF !important;
-                font-size:38px;
-                font-weight:800;
-                line-height:1.3;
-                margin:12px 0;
-            ">
-                Understand. Analyse. Predict.
-            </div>
-
-            <p style="color:#DBEAFE !important; font-size:16px;">
-                Explore academic patterns and use machine learning
-                to estimate student performance.
-            </p>
-        </div>
+            Understand. Analyse. Predict.
+        </h1>
+        <p style="color:#FFFFFF !important; font-size:16px;">
+            Explore academic patterns and use machine learning
+            to estimate student performance.
+        </p>
+    </div>
     """, unsafe_allow_html=True)
-
+    
     st.markdown("### Dashboard Overview")
 
     st.markdown("""
