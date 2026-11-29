@@ -578,11 +578,7 @@ if page == "Dashboard":
 
 elif page == "Performance Analytics":
 
-    # ==============================
-    # PREMIUM ANALYTICS HEADER
-    # ==============================
-    
-st.markdown("""
+    st.markdown("""
 <div class="spd-hero">
 <div class="spd-hero-eyebrow">
 DATA EXPLORATION & INSIGHTS
@@ -597,6 +593,12 @@ and understand the factors influencing student performance.
 </div>
 """, unsafe_allow_html=True)
 
+    # CHART FILE PATHS
+    chart1 = os.path.join(BASE_DIR, "outputs", "grade_distribution.png")
+    chart2 = os.path.join(BASE_DIR, "outputs", "studytime_vs_grades.png")
+    chart3 = os.path.join(BASE_DIR, "outputs", "absences_vs_grades.png")
+    chart4 = os.path.join(BASE_DIR, "outputs", "gender_vs_grades.png")
+    chart5 = os.path.join(BASE_DIR, "outputs", "correlation_heatmap.png")
     
     # ==============================
     # CHART FILE PATHS
