@@ -206,109 +206,340 @@ page = st.sidebar.radio(
 
 if page == "Dashboard":
 
+    # ==============================
+    # DASHBOARD STYLING
+    # ==============================
+
     st.markdown("""
-    <div style="
-        background: linear-gradient(120deg, #101B33, #2563EB);
-        padding: 30px;
-        border-radius: 16px;
-        margin-bottom: 25px;
-    ">
-        <p style="color:#BFDBFE !important; font-size:13px; letter-spacing:2px;">
-            STUDENT PERFORMANCE INTELLIGENCE
-        </p>
-        <h1 style="
-            color:white !important;
-            -webkit-text-fill-color:white !important;
-            font-size:34px !important;
-            font-weight:800 !important;
-            line-height:1.4 !important;
-            margin:10px 0 !important;
-        ">
+    <style>
+    .dashboard-hero {
+        background: linear-gradient(115deg, #0B1730 0%, #142F5C 55%, #2563EB 100%);
+        padding: 42px 40px;
+        border-radius: 22px;
+        margin-bottom: 30px;
+        box-shadow: 0 12px 35px rgba(37, 99, 235, 0.16);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .dashboard-eyebrow {
+        color: #BFDBFE !important;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 2.5px;
+        margin-bottom: 14px;
+    }
+
+    .dashboard-title {
+        color: #FFFFFF !important;
+        -webkit-text-fill-color: #FFFFFF !important;
+        font-size: 38px !important;
+        font-weight: 800 !important;
+        line-height: 1.2 !important;
+        margin: 0 0 14px 0 !important;
+    }
+
+    .dashboard-description {
+        color: #E2ECFF !important;
+        font-size: 15px;
+        line-height: 1.8;
+        max-width: 650px;
+        margin-bottom: 0;
+    }
+
+    .section-heading {
+        color: #172B4D;
+        font-size: 21px;
+        font-weight: 750;
+        margin: 28px 0 5px 0;
+    }
+
+    .section-subtitle {
+        color: #8492A8;
+        font-size: 13px;
+        margin-bottom: 18px;
+    }
+
+    .premium-kpi {
+        background: #FFFFFF;
+        border: 1px solid #E7ECF4;
+        border-radius: 17px;
+        padding: 23px;
+        min-height: 155px;
+        box-shadow: 0 5px 20px rgba(15, 35, 70, 0.045);
+    }
+
+    .kpi-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 19px;
+    }
+
+    .kpi-icon {
+        background: #EAF1FF;
+        color: #2563EB;
+        border-radius: 11px;
+        padding: 10px;
+        font-size: 20px;
+    }
+
+    .kpi-tag {
+        color: #16A36A;
+        background: #E9F9F1;
+        border-radius: 20px;
+        padding: 5px 9px;
+        font-size: 10px;
+        font-weight: 700;
+    }
+
+    .kpi-label {
+        color: #8290A5;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 7px;
+    }
+
+    .kpi-number {
+        color: #172B4D;
+        font-size: 31px;
+        font-weight: 800;
+        line-height: 1.2;
+    }
+
+    .kpi-description {
+        color: #9AA6B7;
+        font-size: 11px;
+        margin-top: 7px;
+    }
+
+    .chart-panel {
+        background: #FFFFFF;
+        border: 1px solid #E7ECF4;
+        border-radius: 18px;
+        padding: 22px;
+        box-shadow: 0 5px 20px rgba(15, 35, 70, 0.04);
+    }
+
+    .chart-panel-title {
+        color: #172B4D;
+        font-size: 17px;
+        font-weight: 750;
+        margin-bottom: 5px;
+    }
+
+    .chart-panel-subtitle {
+        color: #94A3B8;
+        font-size: 12px;
+        margin-bottom: 15px;
+    }
+
+    .workflow-card {
+        background: #FFFFFF;
+        border: 1px solid #E7ECF4;
+        border-radius: 15px;
+        padding: 20px;
+        min-height: 145px;
+    }
+
+    .workflow-number {
+        color: #2563EB;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 1px;
+        margin-bottom: 12px;
+    }
+
+    .workflow-title {
+        color: #172B4D;
+        font-size: 15px;
+        font-weight: 750;
+        margin-bottom: 8px;
+    }
+
+    .workflow-description {
+        color: #8492A8;
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    </style>
+    """, unsafe_allow_html=True)
+
+    # ==============================
+    # HERO SECTION
+    # ==============================
+
+    st.markdown("""
+    <div class="dashboard-hero">
+        <div class="dashboard-eyebrow">
+            STUDENT PERFORMANCE INTELLIGENCE PLATFORM
+        </div>
+        <div class="dashboard-title">
             Understand. Analyse. Predict.
-        </h1>
-        <p style="color:#FFFFFF !important; font-size:16px;">
-            Explore academic patterns and use machine learning
-            to estimate student performance.
+        </div>
+        <p class="dashboard-description">
+            Discover academic patterns, explore student performance
+            and leverage machine learning to predict final grades
+            through data-driven insights.
         </p>
     </div>
     """, unsafe_allow_html=True)
-    
-    st.markdown("### Dashboard Overview")
+
+    # ==============================
+    # KPI OVERVIEW
+    # ==============================
 
     st.markdown("""
-        <style>
-        .kpi-card {
-            background: #FFFFFF;
-            padding: 22px;
-            border-radius: 15px;
-            border: 1px solid #E2E8F0;
-            border-top: 4px solid #2563EB;
-            box-shadow: 0 5px 18px rgba(15,23,42,0.05);
-            min-height: 125px;
-        }
-        .kpi-label {
-            color: #64748B;
-            font-size: 14px;
-            margin-bottom: 12px;
-        }
-        .kpi-value {
-            color: #172B4D;
-            font-size: 29px;
-            font-weight: 750;
-        }
-        .kpi-note {
-            color: #94A3B8;
-            font-size: 12px;
-            margin-top: 5px;
-        }
-        </style>
+    <div class="section-heading">Platform Overview</div>
+    <div class="section-subtitle">
+        A snapshot of the data and intelligence behind SPD.
+    </div>
     """, unsafe_allow_html=True)
 
-    col1, col2, col3 = st.columns(3)
+    col1, col2, col3 = st.columns(3, gap="medium")
 
     with col1:
         st.markdown("""
-            <div class="kpi-card">
-                <div class="kpi-label">👩‍🎓 Total Students</div>
-                <div class="kpi-value">395</div>
-                <div class="kpi-note">Students in the dataset</div>
+        <div class="premium-kpi">
+            <div class="kpi-top">
+                <div class="kpi-icon">👩‍🎓</div>
+                <div class="kpi-tag">DATASET</div>
             </div>
+            <div class="kpi-label">Total Students</div>
+            <div class="kpi-number">395</div>
+            <div class="kpi-description">
+                Student records available for analysis
+            </div>
+        </div>
         """, unsafe_allow_html=True)
 
     with col2:
         st.markdown("""
-            <div class="kpi-card">
-                <div class="kpi-label">📊 Input Features</div>
-                <div class="kpi-value">30</div>
-                <div class="kpi-note">Factors used for prediction</div>
+        <div class="premium-kpi">
+            <div class="kpi-top">
+                <div class="kpi-icon">📊</div>
+                <div class="kpi-tag">FEATURES</div>
             </div>
+            <div class="kpi-label">Input Features</div>
+            <div class="kpi-number">30</div>
+            <div class="kpi-description">
+                Academic and personal factors used by the model
+            </div>
+        </div>
         """, unsafe_allow_html=True)
 
     with col3:
         st.markdown("""
-            <div class="kpi-card">
-                <div class="kpi-label">🎯 Prediction Target</div>
-                <div class="kpi-value">G3 / 20</div>
-                <div class="kpi-note">Final student grade</div>
+        <div class="premium-kpi">
+            <div class="kpi-top">
+                <div class="kpi-icon">🎯</div>
+                <div class="kpi-tag">ML TARGET</div>
             </div>
+            <div class="kpi-label">Prediction Target</div>
+            <div class="kpi-number">G3 / 20</div>
+            <div class="kpi-description">
+                Final mathematics grade prediction
+            </div>
+        </div>
         """, unsafe_allow_html=True)
 
-    st.write("")
+    # ==============================
+    # GRADE DISTRIBUTION
+    # ==============================
 
-    st.markdown("### Explore Student Performance")
+    st.markdown("""
+    <div class="section-heading">Academic Performance</div>
+    <div class="section-subtitle">
+        Explore how final grades are distributed across the dataset.
+    </div>
+    """, unsafe_allow_html=True)
 
     image_path = os.path.join(
         BASE_DIR, "outputs", "grade_distribution.png"
     )
 
     if os.path.exists(image_path):
+
+        st.markdown("""
+        <div class="chart-panel">
+            <div class="chart-panel-title">
+                Final Grade Distribution
+            </div>
+            <div class="chart-panel-subtitle">
+                Distribution of student mathematics grades (G3)
+            </div>
+        """, unsafe_allow_html=True)
+
         st.image(image_path, use_container_width=True)
+
+        st.markdown("</div>", unsafe_allow_html=True)
+
     else:
         st.warning("Grade distribution chart not found.")
 
-    st.caption(
-        "Dataset: UCI Student Performance — Mathematics (395 records)."
-    )
+    # ==============================
+    # HOW SPD WORKS
+    # ==============================
+
+    st.markdown("""
+    <div class="section-heading">How SPD Works</div>
+    <div class="section-subtitle">
+        From raw student data to intelligent performance insights.
+    </div>
+    """, unsafe_allow_html=True)
+
+    flow1, flow2, flow3 = st.columns(3, gap="medium")
+
+    with flow1:
+        st.markdown("""
+        <div class="workflow-card">
+            <div class="workflow-number">01 / ANALYSE</div>
+            <div class="workflow-title">Explore Student Data</div>
+            <div class="workflow-description">
+                Examine academic records, identify patterns
+                and understand performance trends.
+            </div>
+        </div>
+        """, unsafe_allow_html=True)
+
+    with flow2:
+        st.markdown("""
+        <div class="workflow-card">
+            <div class="workflow-number">02 / LEARN</div>
+            <div class="workflow-title">Machine Learning</div>
+            <div class="workflow-description">
+                Use a trained Random Forest model to
+                learn relationships between student features
+                and final grades.
+            </div>
+        </div>
+        """, unsafe_allow_html=True)
+
+    with flow3:
+        st.markdown("""
+        <div class="workflow-card">
+            <div class="workflow-number">03 / PREDICT</div>
+            <div class="workflow-title">Generate Insights</div>
+            <div class="workflow-description">
+                Estimate final student grades using
+                individual input information.
+            </div>
+        </div>
+        """, unsafe_allow_html=True)
+
+    st.markdown("""
+    <div style="
+        text-align:center;
+        color:#94A3B8;
+        font-size:11px;
+        padding:25px 0 5px 0;
+    ">
+        SPD · STUDENT PERFORMANCE INTELLIGENCE
+        <br>
+        Dataset: UCI Student Performance — Mathematics
+    </div>
+    """, unsafe_allow_html=True)
 
 elif page == "Performance Analytics":
 
