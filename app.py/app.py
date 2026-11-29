@@ -597,7 +597,7 @@ elif page == "Performance Analytics":
         </p>
     </div>
     """, unsafe_allow_html=True)
-
+    
     # ==============================
     # CHART FILE PATHS
     # ==============================
