@@ -172,15 +172,19 @@ if page == "Dashboard":
             <p style="color:#BFDBFE; font-size:13px; letter-spacing:2px;">
                 STUDENT PERFORMANCE INTELLIGENCE
             </p>
-            <h1 style="
-                color:#FFFFFF !important;
-                -webkit-text-fill-color:#FFFFFF !important;
-                font-size:38px;
-                font-weight:800;
-                margin:12px 0;
+            <div style="
+            color: #FFFFFF !important;
+            -webkit-text-fill-color: #FFFFFF !important;
+            font-size: 38px;
+            font-weight: 800;
+            line-height: 1.3;
+            margin: 12px 0;
+            display: block;
             ">
-                Understand. Analyse. Predict.
-            </h1>
+            <span style="color:#FFFFFF !important; -webkit-text-fill-color:#FFFFFF !important;">
+            Understand. Analyse. Predict.
+            </span>
+            </div>
             <p style="color:#DBEAFE !important; font-size:16px;">
                 Explore academic patterns and use machine learning
                 to estimate student performance.
