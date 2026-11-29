@@ -165,24 +165,25 @@ header[data-testid="stHeader"] {
     background: transparent;
 }
 /* Shared SPD hero banner */
-.spd-hero {
-    background: linear-gradient(115deg, #0B1730 0%, #142F5C 55%, #2563EB 100%);
-    padding: 42px 40px;
-    border-radius: 22px;
-    margin-bottom: 30px;
-    box-shadow: 0 12px 35px rgba(37, 99, 235, 0.16);
+/* SPD Analytics Hero */
+div.spd-hero {
+    background: linear-gradient(115deg, #0B1730 0%, #142F5C 55%, #2563EB 100%) !important;
+    padding: 42px 40px !important;
+    border-radius: 22px !important;
+    margin-bottom: 30px !important;
+    box-shadow: 0 12px 35px rgba(37, 99, 235, 0.16) !important;
 }
 
-.spd-hero-eyebrow {
+div.spd-hero-eyebrow {
     color: #BFDBFE !important;
     -webkit-text-fill-color: #BFDBFE !important;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 2.5px;
-    margin-bottom: 14px;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    letter-spacing: 2.5px !important;
+    margin-bottom: 14px !important;
 }
 
-.spd-hero-title {
+div.spd-hero-title {
     color: #FFFFFF !important;
     -webkit-text-fill-color: #FFFFFF !important;
     font-size: 38px !important;
@@ -191,12 +192,12 @@ header[data-testid="stHeader"] {
     margin: 0 0 14px 0 !important;
 }
 
-.spd-hero-description {
+div.spd-hero p.spd-hero-description {
     color: #E2ECFF !important;
     -webkit-text-fill-color: #E2ECFF !important;
-    font-size: 15px;
-    line-height: 1.8;
-    margin: 0;
+    font-size: 15px !important;
+    line-height: 1.8 !important;
+    margin: 0 !important;
 }
 
 </style>
