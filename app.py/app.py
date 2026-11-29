@@ -500,24 +500,90 @@ elif page == "Model Comparison":
 
 elif page == "Feature Insights":
 
-    st.header("Feature Importance")
+        # Page heading
+        st.markdown("""
+            <p style="color:#2563EB; font-weight:700; letter-spacing:2px;">
+                MODEL INTERPRETABILITY
+            </p>
+            <h1>Feature Insights</h1>
+            <p style="color:#64748B;">
+                Discover which student characteristics contribute most
+                to the model's predictions.
+            </p>
+        """, unsafe_allow_html=True)
 
-    feature_path = os.path.join(
-        BASE_DIR,
-        "outputs",
-        "feature_importance.csv"
-    )
+        # Load feature importance data
+        feature_path = os.path.join(
+            BASE_DIR,
+            "outputs",
+            "feature_importance.csv"
+        )
 
-    features = pd.read_csv(feature_path)
+        features = pd.read_csv(feature_path)
 
-    st.dataframe(
-        features.head(15),
-        use_container_width=True
-    )
+        # Sort features by importance
+        features = features.sort_values(
+            by="Importance",
+            ascending=False
+        ).reset_index(drop=True)
 
-    st.bar_chart(
-        features.head(15).set_index("Feature")["Importance"]
-    )
+        top_features = features.head(15)
+
+        # Overview metrics
+        st.markdown("---")
+        st.markdown("### Feature Importance Overview")
+
+        c1, c2, c3 = st.columns(3)
+
+        c1.metric(
+            "Total Features",
+            len(features)
+        )
+
+        c2.metric(
+            "Top Feature",
+            str(features.iloc[0]["Feature"])
+        )
+
+        c3.metric(
+            "Top Importance",
+            f'{features.iloc[0]["Importance"]:.4f}'
+        )
+
+        st.markdown("---")
+
+        # Highlight most important feature
+        st.markdown("### 🏆 Most Important Feature")
+
+        st.success(
+            f'{features.iloc[0]["Feature"]} has the highest '
+            f'feature importance ({features.iloc[0]["Importance"]:.4f}).'
+        )
+
+        # Feature importance chart
+        st.markdown("### Top 15 Important Features")
+
+        st.caption(
+            "Features are ranked from highest to lowest importance."
+        )
+
+        chart_data = top_features.set_index("Feature")[["Importance"]]
+
+        st.bar_chart(
+            chart_data,
+            color="#2563EB"
+        )
+
+        st.markdown("---")
+
+        # Detailed table
+        st.markdown("### Detailed Feature Ranking")
+
+        st.dataframe(
+            top_features,
+            use_container_width=True,
+            hide_index=True
+        )
 
 elif page == "About Project":
 
