@@ -257,101 +257,124 @@ elif page == "Performance Analytics":
                     else:
                         st.warning(f"{title} chart not found.")
 
-elif page == "AI Grade Predictor":
+    elif page == "AI Grade Predictor":
 
-    st.header("AI Student Grade Predictor")
+        # Professional page heading
+        st.markdown("""
+            <div style="margin-bottom: 20px;">
+                <p style="color: #2563EB; font-weight: 700; letter-spacing: 2px;">
+                    MACHINE LEARNING
+                </p>
+                <h1 style="margin-bottom: 5px;">AI Grade Predictor</h1>
+                <p style="color: #64748B; font-size: 16px;">
+                    Estimate student academic performance using machine learning.
+                </p>
+            </div>
+        """, unsafe_allow_html=True)
 
-    st.info(
-        "Enter student information to estimate a final grade. "
-        "This is an experimental estimate, not an actual grade."
-    )
-
-    @st.cache_data
-    def load_reference_data():
-        return pd.read_csv(
-            os.path.join(BASE_DIR, "data", "student-mat.csv"),
-            sep=";"
+        st.info(
+            "Enter student information to estimate a final grade. "
+            "This is an experimental estimate, not an actual grade."
         )
 
-    reference_df = load_reference_data()
+        @st.cache_data
+        def load_reference_data():
+            return pd.read_csv(
+                os.path.join(BASE_DIR, "data", "student-mat.csv"),
+                sep=";"
+            )
 
-    input_data = {}
+        reference_df = load_reference_data()
 
-    st.subheader("Student Information")
- 
-    for column in reference_df.drop(
-        columns=["G1", "G2", "G3"]
-    ).columns:
+        input_data = {}
 
-        if pd.api.types.is_numeric_dtype(reference_df[column]):
+        st.markdown("### Student Information")
+        st.caption("Enter the details below to generate an estimated final grade.")
 
-            numeric_values = pd.to_numeric(
-                reference_df[column], errors="coerce"
-            ).dropna()
+        input_columns = st.columns(3)
 
-            if numeric_values.empty:
-                input_data[column] = 0
-            else:
-                minimum = int(numeric_values.min())
-                maximum = int(numeric_values.max())
-                median_value = int(numeric_values.median())
+        student_features = reference_df.drop(
+            columns=["G1", "G2", "G3"]
+        ).columns
 
-                if minimum == maximum:
-                    input_data[column] = minimum
+        for index, column in enumerate(student_features):
+
+            with input_columns[index % 3]:
+
+                if pd.api.types.is_numeric_dtype(reference_df[column]):
+
+                    numeric_values = pd.to_numeric(
+                        reference_df[column], errors="coerce"
+                    ).dropna()
+
+                    if numeric_values.empty:
+                        input_data[column] = 0
+                    else:
+                        minimum = int(numeric_values.min())
+                        maximum = int(numeric_values.max())
+                        median_value = int(numeric_values.median())
+
+                        if minimum == maximum:
+                            input_data[column] = minimum
+                        else:
+                            input_data[column] = st.number_input(
+                                column,
+                                min_value=minimum,
+                                max_value=maximum,
+                                value=max(
+                                    minimum,
+                                    min(maximum, median_value)
+                                )
+                            )
+
                 else:
-                    input_data[column] = st.number_input(
-                        column,
-                        min_value=minimum,
-                        max_value=maximum,
-                        value=max(minimum, min(maximum, median_value))
+                    options = sorted(
+                        reference_df[column].dropna().unique().tolist()
                     )
 
-        else:
-            options = sorted(
-                reference_df[column].dropna().unique().tolist()
+                    input_data[column] = st.selectbox(
+                        column,
+                        options
+                    )
+
+        st.markdown("---")
+
+        st.markdown("### Generate Prediction")
+
+        if st.button("Predict Final Grade", use_container_width=True):
+
+            input_df = pd.DataFrame([input_data])
+
+            input_df = input_df.reindex(
+                columns=model.feature_names_in_
             )
 
-            input_data[column] = st.selectbox(
-                column,
-                options
+            categorical_columns = reference_df.select_dtypes(
+                include=["object"]
+            ).columns.tolist()
+
+            for column in categorical_columns:
+                input_df[column] = (
+                    input_df[column].astype(str).astype(object)
+                )
+
+            for column in input_df.columns:
+                if column not in categorical_columns:
+                    input_df[column] = pd.to_numeric(
+                        input_df[column]
+                    ).astype("int64")
+
+            prediction = model.predict(input_df)[0]
+
+            prediction = max(0, min(20, prediction))
+
+            st.success(
+                f"Estimated Final Grade: {prediction:.2f} / 20"
             )
 
-    
-    if st.button("Predict Final Grade"):
-
-        input_df = pd.DataFrame([input_data])
-
-        input_df = input_df.reindex(
-            columns=model.feature_names_in_
-        )
-        
-        categorical_columns = reference_df.select_dtypes(
-            include=["object"]
-        ).columns.tolist()
-
-        for column in categorical_columns:
-            input_df[column] = (
-                input_df[column].astype(str).astype(object)
+            st.caption(
+                "Predictions are experimental estimates and may be inaccurate."
             )
-
-        for column in input_df.columns:
-            if column not in categorical_columns:
-                input_df[column] = pd.to_numeric(
-                    input_df[column]
-                ).astype("int64")
-
-        prediction = model.predict(input_df)[0]
-
-        prediction = max(0, min(20, prediction))
-
-        st.success(
-            f"Estimated Final Grade: {prediction:.2f} / 20"
-        )
-
-        st.caption(
-            "Predictions may be inaccurate and should not "
-            "be used to make educational decisions."
-        )
 
 elif page == "Model Comparison":
 
