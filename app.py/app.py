@@ -546,18 +546,18 @@ elif page == "Performance Analytics":
     # ==============================
     # PREMIUM ANALYTICS HEADER
     # ==============================
-
+    
     st.markdown("""
-<div style="background:linear-gradient(120deg,#0B1730,#173B70,#2563EB);padding:38px 40px;border-radius:22px;margin-bottom:30px;">
-<p style="color:#BFDBFE;font-size:12px;font-weight:700;letter-spacing:2.5px;margin-bottom:14px;">
-DATA EXPLORATION & INSIGHTS
-</p>
-<h1 style="color:#FFFFFF !important;-webkit-text-fill-color:#FFFFFF !important;font-size:36px !important;font-weight:800 !important;margin:0 0 14px 0 !important;line-height:1.3 !important;">
-Performance Analytics
-</h1>
-<p style="color:#E2ECFF;font-size:15px;margin:0;line-height:1.7;">
-Discover academic patterns, explore grade distributions and understand the factors influencing student performance.
-</p>
+<div style="background:linear-gradient(120deg,#0B1730,#173B70,#2563EB);padding:40px;border-radius:22px;margin-bottom:30px;">
+    <div style="color:#BFDBFE !important;-webkit-text-fill-color:#BFDBFE !important;font-size:12px;font-weight:700;letter-spacing:2.5px;margin-bottom:16px;">
+        DATA EXPLORATION & INSIGHTS
+    </div>
+    <div style="color:#FFFFFF !important;-webkit-text-fill-color:#FFFFFF !important;font-size:38px;font-weight:800;line-height:1.3;margin-bottom:14px;">
+        Performance Analytics
+    </div>
+    <div style="color:#FFFFFF !important;-webkit-text-fill-color:#FFFFFF !important;font-size:15px;line-height:1.7;">
+        Discover academic patterns, explore grade distributions and understand the factors influencing student performance.
+    </div>
 </div>
 """, unsafe_allow_html=True)
 
