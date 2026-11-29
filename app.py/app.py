@@ -206,8 +206,7 @@ if page == "Dashboard":
     else:
         st.warning("Grade distribution chart not found.")
     
-
-    elif page == "Performance Analytics":
+elif page == "Performance Analytics":
 
         # Analytics page heading
         st.markdown("""
