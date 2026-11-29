@@ -19,22 +19,22 @@ It brings together data analysis, visualization and predictive modelling in one 
 ## 🖥️ Application Preview
 
 ### 1. Dashboard
-![SPD Dashboard](screenshots/Dashboard.png)
+![SPD Dashboard](<screenshots/Dashboard.png>)
 
 ### 2. Performance Analytics
-![Performance Analytics](screenshots/Performance-Analytics.png)
+![Performance Analytics](<screenshots/Performance Analytics.png>)
 
 ### 3. AI Grade Predictor
-![AI Grade Predictor](screenshots/AI-Grade-Predictor.png)
+![AI Grade Predictor](<screenshots/AI Grade Predictor.png>)
 
 ### 4. Model Comparison
-![Model Comparison](screenshots/Model-Comparison.png)
+![Model Comparison](<screenshots/Model Comparison.png>)
 
 ### 5. Feature Insights
-![Feature Insights](screenshots/Feature-Insights.png)
+![Feature Insights](<screenshots/Feature Insights.png>)
 
 ### 6. About Project
-![About Project](screenshots/About.png)
+![About Project](<screenshots/About .png>)
 
 ## ✨ Key Features
 
