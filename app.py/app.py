@@ -257,7 +257,7 @@ elif page == "Performance Analytics":
                     else:
                         st.warning(f"{title} chart not found.")
 
-    elif page == "AI Grade Predictor":
+elif page == "AI Grade Predictor":
 
         # Professional page heading
         st.markdown("""
