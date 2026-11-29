@@ -5,6 +5,16 @@ import streamlit as st
 import pandas as pd
 import matplotlib.pyplot as plt
 
+# ==============================
+# PAGE CONFIGURATION
+# ==============================
+
+st.set_page_config(
+    page_title="SPD | Student Performance AI",
+    page_icon="🎓",
+    layout="wide"
+)
+
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 MODEL_PATH = os.path.join(
@@ -14,104 +24,127 @@ MODEL_PATH = os.path.join(
 )
 
 # ==============================
-# SPD MODERN UI DESIGN
+# SPD PROFESSIONAL UI THEME
 # ==============================
 
 st.markdown("""
 <style>
 
-/* Main application background */
+/* Main background */
 .stApp {
-    background-color: #F4F7FC;
+    background: #F5F7FC;
     color: #17233C;
 }
 
-/* Main content spacing */
+/* Main content */
 .block-container {
+    max-width: 1450px;
     padding-top: 2rem;
     padding-bottom: 3rem;
-    max-width: 1400px;
 }
 
-/* Dark navy sidebar */
+/* Sidebar */
 [data-testid="stSidebar"] {
-    background-color: #101B33;
+    background: linear-gradient(180deg, #0B1730 0%, #142B50 100%);
 }
 
 [data-testid="stSidebar"] > div:first-child {
-    background-color: #101B33;
+    background: transparent;
 }
 
 /* Sidebar text */
 [data-testid="stSidebar"] * {
-    color: #FFFFFF;
+    color: #EAF1FF;
 }
 
-/* Sidebar navigation */
+/* Sidebar brand */
+.spd-brand {
+    padding: 18px 12px 24px 12px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.13);
+}
+
+.spd-brand h2 {
+    color: #FFFFFF !important;
+    font-size: 27px;
+    margin: 0;
+    font-weight: 800;
+}
+
+.spd-brand p {
+    color: #A9BEDF !important;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+/* Navigation */
+[data-testid="stSidebar"] [role="radiogroup"] {
+    gap: 8px;
+}
+
 [data-testid="stSidebar"] [role="radiogroup"] label {
-    background-color: #192844;
+    background: rgba(255,255,255,0.045);
+    border: 1px solid rgba(255,255,255,0.08);
     border-radius: 10px;
-    padding: 10px 12px;
-    margin-bottom: 7px;
-    border: 1px solid #263957;
-    transition: 0.2s ease;
+    padding: 11px 13px;
+    transition: all 0.2s ease;
 }
 
 [data-testid="stSidebar"] [role="radiogroup"] label:hover {
-    background-color: #25436D;
+    background: rgba(59,130,246,0.22);
+    border-color: #3B82F6;
 }
 
-/* Main headings */
+/* Headings */
 h1, h2, h3 {
     color: #172B4D !important;
-    font-weight: 700 !important;
+    font-weight: 750 !important;
 }
 
 /* Paragraphs */
 p {
-    color: #53627A;
+    color: #64748B;
 }
 
 /* Metric cards */
 [data-testid="stMetric"] {
-    background-color: #FFFFFF;
-    border: 1px solid #E2E8F0;
-    border-radius: 14px;
+    background: #FFFFFF;
+    border: 1px solid #E5EAF3;
+    border-radius: 16px;
     padding: 20px;
-    box-shadow: 0 3px 12px rgba(20, 40, 80, 0.05);
+    box-shadow: 0 5px 18px rgba(25, 50, 90, 0.055);
 }
 
 /* Metric values */
 [data-testid="stMetricValue"] {
     color: #2563EB;
-    font-weight: 700;
+    font-weight: 800;
 }
 
 /* Buttons */
 .stButton > button {
-    background-color: #2563EB;
-    color: #FFFFFF !important;
+    background: linear-gradient(100deg, #2563EB, #3B82F6);
+    color: white !important;
     border: none;
     border-radius: 10px;
     padding: 10px 22px;
-    font-weight: 600;
+    font-weight: 650;
     transition: 0.2s ease;
 }
 
 .stButton > button:hover {
-    background-color: #1D4ED8;
-    border: none;
-    transform: translateY(-1px);
+    background: #1D4ED8;
+    transform: translateY(-2px);
 }
 
 /* Input fields */
 .stTextInput input,
 .stNumberInput input,
 .stSelectbox div[data-baseweb="select"] {
-    border-radius: 9px;
+    border-radius: 10px;
 }
 
-/* Information boxes */
+/* Alerts */
 [data-testid="stAlert"] {
     border-radius: 12px;
 }
@@ -122,20 +155,22 @@ p {
     border-radius: 12px;
 }
 
-/* Divider */
+/* Dividers */
 hr {
     border-color: #E2E8F0;
+}
+
+/* Remove excessive top decoration */
+header[data-testid="stHeader"] {
+    background: transparent;
 }
 
 </style>
 """, unsafe_allow_html=True)
 
-
-st.set_page_config(
-    page_title="SPD | Student Performance AI",
-    page_icon="🎓",
-    layout="wide"
-)
+# ==============================
+# LOAD MACHINE LEARNING MODEL
+# ==============================
 
 @st.cache_resource
 def load_model():
@@ -143,10 +178,18 @@ def load_model():
 
 model = load_model()
 
-st.title("🎓 Student Performance Dashboard")
-st.caption("Data Analytics | Machine Learning | Student Insights")
+# ==============================
+# SIDEBAR BRANDING & NAVIGATION
+# ==============================
 
-st.sidebar.title("Navigation")
+st.sidebar.markdown("""
+<div class="spd-brand">
+    <h2>🎓 SPD</h2>
+    <p>STUDENT PERFORMANCE INTELLIGENCE</p>
+</div>
+""", unsafe_allow_html=True)
+
+st.sidebar.caption("MAIN MENU")
 
 page = st.sidebar.radio(
     "Choose a section",
@@ -157,7 +200,8 @@ page = st.sidebar.radio(
         "Model Comparison",
         "Feature Insights",
         "About Project"
-    ]
+    ],
+    label_visibility="collapsed"
 )
 
 if page == "Dashboard":
