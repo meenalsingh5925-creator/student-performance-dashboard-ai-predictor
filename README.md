@@ -10,7 +10,7 @@ Explore academic performance patterns, analyse student data through interactive 
 
 ## 📌 Project Overview
 
-The **Student Performance Dashboard (SPD)** is a data analytics and machine learning project designed to explore student academic performance.
+The **Student Performance Dashboard & AI Predictor (SPD)** is a data analytics and machine learning project designed to explore student academic performance.
 
 Using the UCI Student Performance Mathematics dataset, the application provides interactive analytics and a machine learning-based grade prediction interface.
 
